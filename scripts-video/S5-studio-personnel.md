@@ -45,7 +45,14 @@ captures, +6 dB sous la voix, +12 à +20 dB dans les silences de la voix.
 
 **Images.** Même style que la S4 : fond `night`, titre jaune en Archivo,
 3840 × 2160, rangées dans `FYC/S5-studio-personnel/<sous-séance>/3-images/`.
-Les images à créer sont décrites sous chaque vidéo.
+Elles sont décrites sous chaque vidéo ; `source/images.html` sert à les
+refaire (`?v=<nom>&hi=1`).
+
+**Projets Kdenlive.** Chaque `4-montage/` contient un projet prêt, généré par
+`FYC/_commun/projets-kdenlive-s5.py`, comme pour la S4 : images sur V1 aux
+temps du script (fondus et zoom lent), un guide par ligne du tableau. V2
+(captures) et les pistes audio sont vides : les temps seront à recaler sur la
+voix.
 
 ---
 
