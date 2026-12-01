@@ -884,7 +884,8 @@ déclare **uniquement ce que le projet appelle vraiment**. En ajouter un usage
   4.6, 5.1 à 5.6), chacune partie avec son quiz. Les trois autres séquences ont titre,
   objectif, niveau, durée et équipement, **sans corps**. Les vidéos de la S4
   sont à tourner ; leurs scripts sont prêts (`scripts-video/S4-sound-design.md`,
-  2026-11-21). Règle propre à la S4 : la voix annonce le geste, puis le
+  2026-11-21), comme ceux de la S5 (`scripts-video/S5-studio-personnel.md`,
+  2026-12-01 : six vidéos, environ 15 min). Règle propre à la S4 : la voix annonce le geste, puis le
   curseur bouge en silence.
 - **La S4 enseigne `slider()`**, sur décision d'Antony (2026-11-18), alors que
   la scénarisation le réservait à la 7.1 (« Les sliders »). La 7.1 devra
