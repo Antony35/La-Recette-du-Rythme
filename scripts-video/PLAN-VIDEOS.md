@@ -95,11 +95,12 @@ montré est celui de la page 4.6 (notes en lettres : pluck, sub et pad du code S
 
 | Sous-séance | Ce que la vidéo montre | Durée |
 |---|---|---|
-| 5.1 et 5.2 Du dépôt GitHub au premier son | parcourir le pack, l'importer, déclencher un sample | 5 min |
+| 5.1 Le pack de samples | parcourir le dépôt et écouter chaque famille | 2 min |
+| 5.2 Importer des samples | de l'adresse brute sur GitHub au premier son dans Strudel | 3 min |
 | 5.3 Une rythmique avec ses sons | kick, snare et hi-hat refaits avec le pack | 2 min |
-| 5.4 Basse et pad personnels | basse et pad dans la gamme choisie | 3 min |
-| 5.5 Synthé et variation | une variation audible sur un cycle | 2 min |
-| 5.6 Composer sa musique | assembler et équilibrer, en accéléré | 3 min |
+| 5.4 Une basse en boucle | la basse sur la rythmique, puis un changement de tempo avec et sans `.fit()` | 3 min |
+| 5.5 Une voix et une variation | le cri en fin de phrase, puis le break de caisse claire sur la 8e mesure | 2 min |
+| 5.6 Composer sa musique | assembler et équilibrer, en accéléré, puis le curseur du sidechain | 3 min |
 
 ### S6 — Fonctions avancées
 
@@ -151,9 +152,9 @@ Pas de vidéo dans 8.2 à 8.4 : elles donneraient la solution du cas pratique.
 |---|---|---|
 | Déjà tournées | 7 | ~12 min 30 |
 | S1 et S2 (à tourner) | 4 | ~9 min |
-| S3 à S5 | 16 | ~47 min |
+| S3 à S5 | 17 | ~47 min |
 | S6 à S8 | 16 | ~60 min |
-| **Total** | **43** | **~2 h 10** |
+| **Total** | **44** | **~2 h 10** |
 
 Si toutes les vidéos sortent 25 % plus courtes que prévu, il reste environ
 1 h 40 : le minimum est tenu.

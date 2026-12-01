@@ -1,0 +1,124 @@
+---
+title: "Une nouvelle rythmique — kick, snare et boucle de charlestons"
+sequence: "studio-personnel"
+order: 3
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder
+	title="Une rythmique avec ses sons"
+	duration="2 min"
+	format="capture d'écran et voix off : kick, snare et charlestons refaits avec le pack"
+/>
+
+Vous savez écrire une batterie depuis la séquence 2. Cette fois, les motifs
+restent les mêmes, mais les sons changent, et les charlestons arrivent déjà
+joués, dans une boucle.
+
+À la fin de ces **20 minutes**, vous aurez une rythmique complète faite
+uniquement avec le pack, et vous saurez caler une boucle de plusieurs mesures
+sur le tempo.
+
+## Pourquoi refaire une batterie
+
+Les motifs de la séquence 2 n'ont rien perdu : quatre grosses caisses par
+mesure, une caisse claire sur les temps 2 et 4. Mais un motif ne dit pas
+**quel** son joue. Avec une autre grosse caisse, le même `bd*4` donne une
+autre couleur au morceau.
+
+Réécrire une batterie connue avec une palette inédite, c'est la meilleure
+façon d'entendre ce que les sons apportent.
+
+## Kick et snare : rien ne change
+
+Les noms `bd` et `sd` sont ceux du pack : les motifs s'écrivent comme en
+séquence 2. Le morceau s'écrit en **blocs nommés**, comme en 4.6 : un bloc
+par instrument.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)"}
+	label="Kick et snare du pack"
+/>
+
+## Une boucle de quatre mesures
+
+La boucle de charlestons dure quatre mesures. Si on l'écrit comme un coup,
+`s("hhpercs")`, Strudel la relance **à chaque cycle**, donc à chaque mesure.
+Le sample joue en entier à chaque fois : quatre copies décalées se
+superposent, et le rythme devient brouillon.
+
+Il faut donc que le motif ne la déclenche qu'**une fois toutes les quatre
+mesures**. C'est le rôle de `.slow(4)` : l'événement unique du motif s'étire
+sur quatre cycles.
+
+```js
+s("hhpercs")          // relancée à chaque mesure : quatre copies superposées
+s("hhpercs").slow(4)  // une seule lecture toutes les quatre mesures
+```
+
+À 128 BPM, quatre cycles durent 7,5 secondes, exactement la durée du fichier :
+la boucle se termine pile quand elle repart.
+
+**Un changement s'entend au prochain départ de la boucle.** Une boucle
+lancée joue jusqu'au bout : si vous réévaluez avec `Ctrl + Entrée` en
+modifiant une méthode placée après `s("hhpercs")`, comme `.gain()`, la lecture
+en cours n'en tient pas compte. Le nouveau réglage s'applique quand la boucle
+repart, jusqu'à 7,5 secondes plus tard. Laissez-lui le temps avant de
+conclure que rien n'a changé.
+
+## La rythmique complète
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n\nhats: s(\"hhpercs\").slow(4).gain(0.7)"}
+	label="La rythmique du pack"
+/>
+
+La boucle de charlestons apporte aussi des **percussions**, déjà placées dans
+l'enregistrement. On ne les écrit pas : elles font partie du fichier.
+
+## À vous
+
+> Le bloc ci-dessous importe trois sons du pack, mais ne joue rien encore.
+>
+> 1. **Écrivez le kick** : une grosse caisse sur chaque temps.
+> 2. **Écrivez la snare** : une caisse claire sur les temps 2 et 4.
+> 3. **Ajoutez la boucle de charlestons**, d'abord sans `.slow()`, puis
+>    avec : écoutez la différence.
+> 4. **Équilibrez** les trois couches avec `.gain()`, pour que la grosse
+>    caisse reste devant.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\n// écrivez vos blocs ici : le bloc reste muet tant qu'il est vide\n"}
+	label="Votre rythmique"
+/>
+
+<details>
+  <summary>Voir le corrigé</summary>
+
+```js
+kick: s("bd*4").gain(0.9)
+
+snare: s("~ sd ~ sd").gain(0.75)
+
+hats: s("hhpercs").slow(4).gain(0.7)
+```
+
+**Sans `.slow(4)`**, la boucle repart à chaque mesure alors que la
+précédente joue encore : on entend plusieurs couches de charlestons
+décalées, et la pulsation se brouille.
+
+**Avec `.slow(4)`**, une seule lecture couvre quatre mesures, et la boucle
+s'enchaîne sans trou.
+
+Pour l'équilibre, les volumes du morceau de la séquence sont un exemple :
+**entre `0.8` et `1`** pour la grosse caisse, un cran en dessous pour la
+caisse claire et les charlestons. Vos haut-parleurs peuvent demander un
+autre réglage : la grosse caisse doit rester la plus présente.
+
+</details>

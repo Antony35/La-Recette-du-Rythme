@@ -1,0 +1,167 @@
+---
+title: "Composer sa musique complète — sidechain et mixage"
+sequence: "studio-personnel"
+order: 6
+durationMinutes: 25
+---
+
+import CourseTerm from "@/components/CourseTerm.astro";
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import { withBase } from "@/lib/url";
+
+<VideoPlaceholder
+	title="Composer sa musique"
+	duration="3 min"
+	format="capture d'écran et voix off : assembler et équilibrer le morceau, en accéléré, puis le curseur du sidechain"
+/>
+
+Toutes les couches sont prêtes : grosse caisse, caisse claire, basse,
+charlestons, voix. Il reste à les faire tenir ensemble, et surtout à régler
+le conflit entre la grosse caisse et la basse.
+
+À la fin de ces **25 minutes**, vous aurez livré un morceau complet fait
+uniquement avec le pack, et vous saurez creuser la basse sous chaque coup
+de grosse caisse avec un **sidechain**.
+
+## Pourquoi un sidechain
+
+La grosse caisse et la basse occupent la même zone : le **grave** (revoyez
+le schéma des zones de fréquences de la 4.3). Quand elles
+sonnent en même temps, elles s'additionnent : le grave devient flou, et la
+grosse caisse perd son impact.
+
+La solution classique en techno : **baisser la basse** à chaque coup de
+grosse caisse, puis la laisser remonter. Ce procédé s'appelle un
+<CourseTerm term="sidechain" />. On l'entend comme une basse qui « respire »
+au rythme des temps.
+
+## Le sidechain gravé dans le fichier
+
+Le pack contient deux boucles de basse. `bass_loop_SC.wav` (*SC* pour
+*sidechain*) est la même boucle, avec le sidechain **déjà appliqué** à
+l'enregistrement : son volume se creuse sur chaque temps.
+
+C'est simple, mais figé. Le creux est toujours le même, et il ne suit la
+grosse caisse que si celle-ci reste sur les quatre temps.
+
+## Le sidechain en direct
+
+Strudel sait faire le sidechain lui-même, en trois réglages posés sur la
+**grosse caisse**, la couche qui commande :
+
+| Fonction | Rôle | Dans le morceau |
+|---|---|---|
+| `.duckorbit()` | l'<CourseTerm term="orbite" /> à baisser à chaque coup | `2` |
+| `.duckdepth()` | la profondeur du creux, de `0` (aucun) à `1` (le plus profond) | `0.95` |
+| `.duckattack()` | le temps que met le volume à remonter, en secondes | `0.34` |
+
+La basse, elle, passe sur l'orbite visée : `.orbit(2)`. Le reste du morceau
+reste sur l'orbite 1 et n'est pas touché.
+
+```js
+kick: s("bd*4").duckorbit(2).duckdepth(0.95).duckattack(0.34)
+bass: s("bassloop").slow(2).fit().orbit(2)
+```
+
+Pourquoi `0.34` ? À 128 BPM, un temps dure 0,469 seconde. La basse remonte
+en 0,34 seconde : elle retrouve son volume **avant** le coup suivant, et
+respire à chaque temps.
+
+## Le morceau de la séquence
+
+Voici le morceau complet : les cinq couches, le sidechain réglable au
+curseur, et les volumes qui les équilibrent.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\n// grosse caisse : commande le sidechain de l'orbite 2\nkick: s(\"bd*4\")\n  .duckorbit(2)\n  .duckattack(0.34)\n  .duckdepth(slider(0.95, 0, 1))\n  .gain(0.9)\n\n// caisse claire : break sur la huitième mesure\nsnare: s(\"~ sd ~ sd\")\n  .lastOf(8, x => x.fast(2))\n  .gain(0.75)\n\n// basse : deux mesures, sur l'orbite 2\nbass: s(\"bassloop\").slow(2).fit()\n  .orbit(2)\n  .gain(0.8)\n\n// charlestons et percussions : quatre mesures\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)\n\n// voix : à la fin de chaque groupe de quatre mesures\nvocal: s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4)\n  .early(0.03)\n  .room(0.15)\n  .gain(0.7)"}
+	label="Le morceau de la séquence 5"
+/>
+
+Glissez le curseur de `duckdepth` jusqu'à `0` : la basse redevient continue,
+et la grosse caisse se noie dedans. Remontez-le : chaque coup ressort.
+
+## La méthode pour mixer
+
+On reprend la méthode de la 3.6 et de la 4.6 :
+
+1. **Une couche à la fois.** Coupez les autres avec un `_` devant leur nom,
+   écoutez celle-ci, puis rallumez-les.
+2. **La grosse caisse d'abord.** C'est la référence : les autres couches se
+   règlent par rapport à elle.
+3. **Un seul réglage à la fois**, et écoutez avec puis sans.
+
+## À vous
+
+> Composez votre propre morceau, **uniquement avec le pack**.
+>
+> 1. **Assemblez les couches** : grosse caisse, caisse claire, basse,
+>    charlestons, voix. Gardez les motifs de la séquence ou inventez les
+>    vôtres.
+> 2. **Ajoutez une variation** avec `.lastOf()` ou `.firstOf()`, sur la
+>    couche de votre choix.
+> 3. **Réglez le sidechain** : la basse doit respirer sans disparaître.
+> 4. **Équilibrez** avec `.gain()`, une couche à la fois.
+> 5. **Livrez votre morceau** : enregistrez le code dans votre fichier texte,
+>    à côté de ceux des séquences 3 et 4.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\n// écrivez vos blocs ici : le bloc reste muet tant qu'il est vide\n"}
+	label="Votre morceau"
+/>
+
+<details>
+  <summary>Pattern de secours</summary>
+
+Si le morceau ne vient pas, repartez de cette version **simple** : les quatre
+couches de base, sans effet, sans variation et sans voix. Le sidechain y
+vient du fichier `bass_loop_SC.wav`. Collez-la dans le bloc, puis ajoutez
+vos réglages un par un.
+
+```js
+samples({
+  bd: 'drums/bd.wav',
+  sd: 'drums/sd.wav',
+  bassloop: 'loops/bass_loop_SC.wav',
+  hhpercs: 'loops/hh_percs_loop.wav'
+}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')
+
+setcpm(128 / 4)
+
+kick: s("bd*4").gain(0.9)
+
+snare: s("~ sd ~ sd").gain(0.75)
+
+bass: s("bassloop").slow(2).gain(0.8)
+
+hats: s("hhpercs").slow(4).gain(0.7)
+```
+
+</details>
+
+<details>
+  <summary>Voir le corrigé</summary>
+
+Il n'y a pas **un** bon morceau : le corrigé est le morceau de la séquence,
+plus haut sur cette page. Vérifiez le vôtre avec ces quatre questions.
+
+- **Chaque couche s'entend-elle ?** Coupez-les une à une avec `_` : chacune
+  doit manquer quand elle se tait.
+- **La grosse caisse ressort-elle ?** Avec le sidechain, chaque coup doit
+  passer devant la basse. Une profondeur **entre `0.7` et `1`** marche en
+  général ; pour le morceau de la séquence, nous avons retenu `0.95`.
+- **La variation s'entend-elle ?** Laissez tourner au moins huit mesures,
+  soit 15 secondes à 128 BPM.
+- **Les boucles restent-elles calées ?** Changez le tempo : avec `.fit()`,
+  rien ne doit se décaler.
+
+</details>
+
+C'est la fin de la séquence 5, et du niveau 2. Vous savez désormais
+composer avec vos propres sons, les sculpter et les mixer.
+
+Toutes les écritures de la séquence sont rassemblées dans un
+**aide-mémoire**, en haut de la
+<a href={withBase("/cours/studio-personnel")}>page de la séquence 5</a>.

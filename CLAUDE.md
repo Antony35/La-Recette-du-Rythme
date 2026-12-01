@@ -68,6 +68,14 @@ pnpm test                      # vitest en mode watch
 pnpm test:coverage             # vitest run --coverage (couvre src/lib/**)
 ```
 
+**Ne pas lancer `pnpm build` pendant qu'un `pnpm dev` tourne.** Le build
+réécrit le cache de dépendances de Vite (`node_modules/.vite/deps/`) ; le
+serveur de dev garde l'ancienne empreinte en mémoire et répond **504
+(Outdated Optimize Dep)** au `import("@strudel/repl")` du premier clic. Le
+bloc affiche alors « L'éditeur n'a pas pu être chargé », alors que la
+connexion n'y est pour rien. Constaté le 2026-12-01 (`_metadata.json` daté
+de la minute du build). Remède : redémarrer `pnpm dev`.
+
 Lancer un seul test :
 
 ```bash
@@ -773,6 +781,53 @@ Chaque affirmation sonore de la S4 a été mesurée dans le REPL du site.
   transformaient en bloc avec marges (ligne de 94 px au lieu de 29).
   Corrigé dans `global.css` ; contrôle : aucune `.cm-line` de plus de 40 px.
 
+### Samples personnels (S5) : le pack de Théo
+
+Le pack est dans **`public/samples/s5/`** (sons Splice choisis par Théo, 2026-11-26 ; **licence non réglée**, voir « Écarts connus ») :
+`drums/bd`, `drums/sd`, `loops/bass_loop`, `loops/bass_loop_SC`,
+`loops/hh_percs_loop`, `vocals/shout`. Chaque bloc de la S5 l'importe
+lui-même par `samples({…}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')` :
+c'est le code que l'apprenant écrira ailleurs, et aucun composant ne change.
+**Ne pas déplacer ce dossier** : l'adresse brute de `main` est écrite dans
+toutes les pages de la S5.
+
+- **Pas de pad ni de synthé** (décision d'Antony, 2026-11-30) : la
+  scénarisation prévoyait « Basse et pad » (5.4) et « Synthé et variation »
+  (5.5) ; les titres suivent le morceau de Théo (basse en boucle, voix et
+  variation). Le pad et le synthé reviendront peut-être en S6.
+- **`bd` et `sd` remplacent ceux de Strudel** sur la page dès l'import (le
+  dernier enregistrement d'un nom l'emporte) : les motifs de la S2 jouent
+  tels quels.
+- **Les boucles tombent juste à 128 BPM** : basse 3,75 s (deux mesures,
+  `.slow(2)`), charlestons 7,5 s (quatre mesures, `.slow(4)`). Sans `.slow()`,
+  la boucle repart à chaque cycle et ses copies se superposent (un sample
+  joue en entier). `.fit()` donne `speed 0.5, unit "c"` : la boucle remplit
+  ses cycles à tout tempo, et sa hauteur change (−6 % à 120 BPM).
+- **Une boucle lancée joue jusqu'au bout** : réévaluée avec `.gain(0)` à
+  2 s, la boucle de charlestons a sonné jusqu'à 7,5 s, puis s'est tue
+  (sortie coupée, analyseur). Un réglage ne s'entend qu'au prochain départ ;
+  la 5.3 le dit.
+- **`bass_loop_SC.wav` a un sidechain gravé** : creux d'environ 15 dB au
+  début de chaque temps (enveloppe RMS comparée aux 32es de boucle). Il sert
+  au pattern de secours de la 5.6.
+- **Le sidechain en direct marche** : sortie coupée, grosse caisse en
+  `postgain(0)`, basse seule sur l'orbite 2 : creux de 0 dB à `duckdepth(0)`,
+  ~7 dB à `0.5`, ~25 dB à `0.95`, ~32 dB à `1`. `duckattack` est le temps de
+  **remontée** (doc de Strudel), pas d'attaque.
+- **`shout.wav` atteint son maximum à 120 ms** : `.early(0.03)` (56 ms à
+  128 BPM) rapproche l'accent du temps.
+- **`.lastOf(8, x => x.fast(2))`** : quatre `sd` sur les contretemps de la
+  8e mesure (`queryArc`). Le commentaire « toutes les 4 mesures » du code de
+  Théo était faux.
+- **Le bouton Raw de GitHub ne marche pas dans Strudel.** Son lien
+  (`github.com/…/raw/refs/heads/main/…`) répond 302 vers l'adresse brute, avec
+  un `access-control-allow-origin` vide : le `fetch` échoue (« Failed to
+  fetch »), le son reste muet (pic 0), aucune erreur dans l'éditeur. Seule
+  `raw.githubusercontent.com` répond avec `*`. La 5.2 fait donc construire
+  l'adresse (domaine changé, `/blob` retiré) et met en garde contre ce bouton.
+- **Les deux erreurs de l'exercice 5.2 sont muettes** : `sn` n'est pas dans
+  `soundMap`, et `vocal/shout.wav` répond 404 ; aucune erreur dans l'éditeur.
+
 ### Un seul moteur audio par page
 
 `lib/strudel-sound.ts` garde son état **au niveau du module** : deux îlots qui
@@ -825,8 +880,8 @@ déclare **uniquement ce que le projet appelle vraiment**. En ajouter un usage
 
 ## Écarts connus (état au 2026-11-18)
 
-- **Séquences 1 à 4 rédigées** (1.1 à 1.5, 2.1 à 2.5, 3.1 à 3.6, 4.1 à
-  4.6), chacune partie avec son quiz. Les quatre autres séquences ont titre,
+- **Séquences 1 à 5 rédigées** (1.1 à 1.5, 2.1 à 2.5, 3.1 à 3.6, 4.1 à
+  4.6, 5.1 à 5.6), chacune partie avec son quiz. Les trois autres séquences ont titre,
   objectif, niveau, durée et équipement, **sans corps**. Les vidéos de la S4
   sont à tourner ; leurs scripts sont prêts (`scripts-video/S4-sound-design.md`,
   2026-11-21). Règle propre à la S4 : la voix annonce le geste, puis le
@@ -859,6 +914,11 @@ déclare **uniquement ce que le projet appelle vraiment**. En ajouter un usage
 - Les références historiques de la scénarisation (Xenakis, George Lewis,
   Collins & McLean) n'ont **pas d'URL** : absentes de `/sources` tant qu'aucune
   source vérifiée n'est choisie.
+- **Les sons de la S5 viennent de Splice** (Théo, 2026-11-30), et non d'une
+  création de l'équipe. Les conditions de Splice autorisent ces sons **dans
+  un morceau**, mais interdisent de les redistribuer **seuls** ou dans un
+  pack de samples. Or le dépôt public les sert fichier par fichier, et la S5
+  les fait télécharger. À trancher avec Théo avant la mise en ligne.
 - Il n'y a **pas de troisième état « système »** dans l'interrupteur de thème.
 - **Deux avis `pnpm audit` restent ouverts** (`js-yaml`, `nanoid`), transitifs et
   cantonnés au build — voir la section Sécurité ci-dessous.

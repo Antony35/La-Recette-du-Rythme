@@ -1,0 +1,146 @@
+---
+title: "Une voix et une variation — .early() et .lastOf()"
+sequence: "studio-personnel"
+order: 5
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder
+	title="Une voix et une variation"
+	duration="2 min"
+	format="capture d'écran et voix off : le cri en fin de phrase, puis le break de caisse claire sur la huitième mesure"
+/>
+
+Le morceau tourne, mais il tourne **en rond** : chaque mesure ressemble à la
+précédente. Deux ajouts suffisent à lui donner une forme : un cri qui ponctue
+la fin de chaque phrase, et un *break* de caisse claire qui annonce le retour
+au début.
+
+À la fin de ces **20 minutes**, vous saurez placer un son à un endroit
+précis d'une phrase de plusieurs mesures, et déclencher une variation sur un
+cycle donné.
+
+## Pourquoi varier
+
+Une boucle répétée à l'identique finit par disparaître : l'oreille s'y
+habitue et cesse de l'écouter. Une variation, même brève, relance
+l'attention.
+
+En musique électronique, on pense en **phrases** de quatre ou huit mesures.
+Marquer la fin d'une phrase aide l'auditeur à se repérer : il sent qu'un
+cycle se termine et qu'un autre commence.
+
+## Un cri en fin de phrase
+
+Le cri doit sonner une seule fois toutes les quatre mesures, juste avant que
+la boucle de charlestons reparte. On écrit donc un motif de quatre pas,
+étiré sur quatre cycles par `.slow(4)` : **un pas par mesure**.
+
+```js
+s("~ ~ ~ [~ ~ ~ [~ shout]]").slow(4)
+```
+
+Lisez-le de l'extérieur vers l'intérieur :
+
+1. `~ ~ ~ […]` : rien pendant trois mesures, quelque chose dans la quatrième ;
+2. `[~ ~ ~ […]]` : la quatrième mesure est découpée en quatre temps, seul le
+   dernier joue ;
+3. `[~ shout]` : ce dernier temps est coupé en deux, le cri tombe sur la
+   seconde moitié, le **contretemps**.
+
+## `.early()` : avancer un son
+
+Un cri ne démarre pas d'un coup, comme une grosse caisse : il lui faut un
+peu plus d'un dixième de seconde pour atteindre son maximum. Placé pile sur
+la grille, il paraît en retard.
+
+`.early()` **avance** un motif d'une fraction de cycle :
+
+```js
+.early(0.03)
+```
+
+3 % d'un cycle, à 128 BPM, cela fait 0,056 seconde : assez pour que
+l'accent du cri tombe au bon endroit. `.late()` fait l'inverse.
+
+Le cri reçoit aussi un peu de reverb, `.room(0.15)`, pour le placer
+légèrement en retrait, comme en 4.5.
+
+## `.lastOf()` : un break toutes les huit mesures
+
+`.lastOf(n, fonction)` découpe le morceau en **groupes de `n` mesures**.
+Pendant les premières mesures de chaque groupe, le motif joue normalement ;
+sur la **dernière**, il est transformé par la fonction.
+
+Avec `n = 8`, les mesures 1 à 7 jouent la caisse claire telle quelle, et la
+mesure 8 la joue deux fois plus vite. Puis tout recommence : normal de 9 à
+15, plus vite sur la 16, et ainsi de suite.
+
+```js
+s("~ sd ~ sd").lastOf(8, x => x.fast(2))
+```
+
+Le second argument est une **fonction fléchée** : `x` reçoit le motif, et la
+fonction renvoie le motif transformé. Toute transformation fonctionne :
+`x => x.fast(2)`, `x => x.gain(0)`, `x => x.rev()`…
+
+Pourquoi huit ? La boucle de charlestons dure quatre mesures : huit mesures,
+c'est **deux** boucles. Le break tombe à la fin de la seconde, en même temps
+que le cri, et annonce le retour au début de la phrase.
+
+`.firstOf()` existe aussi : il agit sur le **premier** cycle du groupe, au
+moment où la phrase commence, pas quand elle se termine.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\")\n  .lastOf(8, x => x.fast(2))\n  .gain(0.75)\n\nbass: s(\"bassloop\").slow(2).fit().gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)\n\nvocal: s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4)\n  .early(0.03)\n  .room(0.15)\n  .gain(0.7)"}
+	label="La voix et le break"
+/>
+
+Huit mesures durent 15 secondes à 128 BPM : laissez tourner le bloc assez
+longtemps pour entendre le break.
+
+## À vous
+
+> Le bloc ci-dessous reprend la rythmique et la basse, sans voix ni
+> variation.
+>
+> 1. **Ajoutez le cri** à la fin de chaque groupe de quatre mesures, dans un
+>    bloc `vocal`.
+> 2. **Ajoutez le break** : la caisse claire deux fois plus vite sur la
+>    dernière mesure de chaque groupe de huit.
+> 3. **Essayez une autre variation** : remplacez `x => x.fast(2)` par
+>    `x => x.gain(0)`. Que se passe-t-il ?
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n\nbass: s(\"bassloop\").slow(2).fit().gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)"}
+	label="Votre voix et votre variation"
+/>
+
+<details>
+  <summary>Voir le corrigé</summary>
+
+```js
+snare: s("~ sd ~ sd")
+  .lastOf(8, x => x.fast(2))
+  .gain(0.75)
+
+vocal: s("~ ~ ~ [~ ~ ~ [~ shout]]").slow(4)
+  .early(0.03)
+  .room(0.15)
+  .gain(0.7)
+```
+
+**Le break** : sur la huitième mesure, la caisse claire joue quatre coups au
+lieu de deux, sur les contretemps. Le morceau semble accélérer juste avant
+de revenir au début.
+
+**Avec `x => x.gain(0)`**, la caisse claire se **tait** sur la huitième
+mesure. C'est une autre façon de marquer la fin d'une phrase : un silence
+attire l'oreille autant qu'un coup de plus.
+
+</details>

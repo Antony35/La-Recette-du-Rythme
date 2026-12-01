@@ -95,8 +95,8 @@
   title: "Audio effects"
   url: "https://strudel.cc/learn/effects/"
   category: documentation
-  note: "Séquence 4 : enveloppe ADSR (aussi sur les samples), lpf/hpf de 0 à 20 000 Hz, lpq/hpq jusqu'à 50, room et roomsize, delay, delaytime, delayfeedback (jamais ≥ 1), une reverb et un delay par orbite (orbite 1 par défaut), phaser."
-  checkedAt: 2026-11-18
+  note: "Séquence 4 : enveloppe ADSR (aussi sur les samples), lpf/hpf de 0 à 20 000 Hz, lpq/hpq jusqu'à 50, room et roomsize, delay, delaytime, delayfeedback (jamais ≥ 1), une reverb et un delay par orbite (orbite 1 par défaut), phaser. Séquence 5 : duckorbit, duckdepth et duckattack (sidechain), utilisés en 5.6."
+  checkedAt: 2026-11-30
 
 - id: wikipedia-q-factor
   title: "Q factor"
@@ -118,7 +118,15 @@
   title: "Time modifiers"
   url: "https://strudel.cc/learn/time-modifiers/"
   category: documentation
-  checkedAt: 2026-09-15
+  note: "Dont early et late, utilisés en 5.5 pour placer la voix."
+  checkedAt: 2026-11-30
+
+- id: strudel-conditional-modifiers
+  title: "Conditional modifiers"
+  url: "https://strudel.cc/learn/conditional-modifiers/"
+  category: documentation
+  note: "lastOf et firstOf, utilisés en 5.5 pour le break de caisse claire."
+  checkedAt: 2026-11-30
 
 - id: strudel-visual-feedback
   title: "Visual feedback"
@@ -350,8 +358,8 @@
   title: "Samples — la liste des sons et des drum machines"
   url: "https://strudel.cc/learn/samples/"
   category: documentation
-  note: "Source du tableau des abréviations (bd, sd, hh…) de la partie 1.4."
-  checkedAt: 2026-10-06
+  note: "Source du tableau des abréviations (bd, sd, hh…) de la partie 1.4, puis de samples() avec un objet et une adresse de base (5.2) et de fit() (5.4)."
+  checkedAt: 2026-11-30
 
 # --- Illustrations --------------------------------------------------------------
 - id: drum-set-schema
@@ -565,3 +573,17 @@
     (public/samples/uzu-drumkit) : ce sont les sons de `s("bd")` dans les
     blocs Strudel, et ceux de la vidéo 1.4.
   checkedAt: 2026-11-01
+
+- id: pack-s5
+  title: "Pack de samples de la séquence 5"
+  url: "https://github.com/Antony35/La-Recette-du-Rythme/tree/main/public/samples/s5"
+  category: illustrations
+  author: "Splice, sélection de Théo Lemray"
+  note: >-
+    Sons tirés de packs Splice, choisis par Théo Lemray (grosse caisse,
+    caisse claire, boucles de basse et de charlestons, voix). Licence à
+    confirmer : les conditions de Splice interdisent de redistribuer les sons
+    seuls. Servis depuis le dépôt du
+    cours, en adresse brute (raw.githubusercontent.com) dans les blocs de
+    la séquence 5.
+  checkedAt: 2026-11-30

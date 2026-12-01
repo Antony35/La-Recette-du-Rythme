@@ -1,0 +1,111 @@
+---
+title: "Une basse en boucle — caler un sample sur le tempo"
+sequence: "studio-personnel"
+order: 4
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder
+	title="Une basse en boucle"
+	duration="3 min"
+	format="capture d'écran et voix off : la basse sur la rythmique, puis un changement de tempo avec et sans .fit()"
+/>
+
+La rythmique tourne ; il lui manque une basse. Le pack en fournit une, déjà
+jouée, sur deux mesures. Reste à la poser sur le tempo, et à l'y garder si le
+tempo change.
+
+À la fin de ces **20 minutes**, vous saurez ajouter une boucle de basse au
+morceau et la caler sur n'importe quel tempo avec `.fit()`.
+
+## Pourquoi une basse
+
+La basse fait le lien entre la batterie et l'harmonie : elle joue dans le
+grave, comme la grosse caisse, mais elle porte une **note**. C'est elle qui
+donne au morceau sa tonalité.
+
+Celle du pack joue une seule note, un **do** (`c` en notation anglaise),
+répétée en rythme. Pas besoin de gamme ici : toute la couleur vient du
+rythme et du timbre.
+
+## Deux mesures, donc `.slow(2)`
+
+La boucle de basse dure deux mesures à 128 BPM. Même raisonnement qu'en 5.3 :
+`.slow(2)` la déclenche une fois tous les deux cycles.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n\nbass: s(\"bassloop\").slow(2).gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).gain(0.7)"}
+	label="La basse sur la rythmique"
+/>
+
+## Le piège du tempo
+
+Ce calage ne tient **qu'à 128 BPM**. Un sample se lit toujours à la même
+vitesse, quel que soit le tempo : la basse dure 3,75 secondes, point.
+
+À 120 BPM, deux mesures durent 4 secondes. La basse se termine donc un quart
+de seconde trop tôt, se tait, puis repart : un trou à chaque boucle. À
+140 BPM, c'est l'inverse : la boucle n'a pas fini quand la suivante démarre,
+et les deux se chevauchent.
+
+## `.fit()` : la boucle suit le tempo
+
+`.fit()` adapte la **vitesse de lecture** du sample à la durée de son
+événement. Avec `.slow(2)`, l'événement dure deux cycles : la boucle est lue
+assez vite, ou assez lentement, pour remplir exactement deux mesures, quel
+que soit le tempo.
+
+```js
+s("bassloop").slow(2).fit()
+```
+
+Comme sur un tourne-disque, changer la vitesse change aussi la **hauteur** :
+à 120 BPM, la basse ralentit d'environ 6 % et descend légèrement. Tant
+qu'on reste près du tempo d'origine, l'oreille l'accepte sans peine.
+
+La boucle de charlestons reçoit le même traitement : `.slow(4).fit()`.
+
+## À vous
+
+> Le bloc ci-dessous tourne à **120 BPM**, avec la basse et les charlestons
+> sans `.fit()`.
+>
+> 1. **Écoutez le décalage** : repérez le trou à la fin de chaque boucle de
+>    basse.
+> 2. **Ajoutez `.fit()`** à la basse et aux charlestons, puis réévaluez.
+> 3. **Changez le tempo** : essayez `setcpm(110 / 4)`, puis
+>    `setcpm(140 / 4)`. Les boucles doivent rester calées sur la grosse
+>    caisse.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(120 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n\nbass: s(\"bassloop\").slow(2).gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).gain(0.7)"}
+	label="Votre basse calée"
+/>
+
+<details>
+  <summary>Voir le corrigé</summary>
+
+```js
+bass: s("bassloop").slow(2).fit().gain(0.8)
+
+hats: s("hhpercs").slow(4).fit().gain(0.7)
+```
+
+**Sans `.fit()`**, à 120 BPM, la basse s'arrête avant la fin des deux
+mesures : un court silence revient à chaque boucle, juste avant qu'elle
+reparte.
+
+**Avec `.fit()`**, chaque boucle remplit exactement ses mesures. À 110 BPM,
+la basse ralentit et descend un peu ; à 140 BPM, elle accélère et monte un
+peu. Le calage, lui, reste parfait.
+
+Dans le morceau de la séquence, qui tourne à 128 BPM, `.fit()` ne change
+rien à l'oreille. On le garde quand même : c'est ce qui permet de changer de
+tempo en direct sans tout casser.
+
+</details>

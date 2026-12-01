@@ -1,0 +1,167 @@
+---
+title: "Importer des samples dans Strudel — samples()"
+sequence: "studio-personnel"
+order: 2
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder
+	title="Importer des samples"
+	duration="3 min"
+	format="capture d'écran et voix off : de l'adresse du fichier sur GitHub au premier son dans Strudel"
+/>
+
+Vous connaissez le pack ; il reste à le brancher sur Strudel. Une seule
+fonction s'en charge, et elle s'écrit avec un objet JavaScript.
+
+À la fin de ces **20 minutes**, vous saurez importer un sample depuis GitHub,
+lui donner un nom, et vérifier que chaque son du pack répond.
+
+## Pourquoi importer
+
+Jusqu'ici, `s("bd")` allait chercher un son que Strudel connaissait déjà.
+Pour qu'il joue **votre** grosse caisse, Strudel doit apprendre deux choses :
+où se trouve le fichier, et sous quel nom l'appeler.
+
+C'est le passage d'une bibliothèque fournie à une **palette personnelle** :
+après l'import, vos sons s'utilisent exactement comme ceux de Strudel.
+
+## L'adresse brute d'un fichier
+
+Sur GitHub, l'adresse d'un fichier affiche une **page** : le nom du fichier,
+l'historique, un bouton de téléchargement. Strudel, lui, a besoin du
+**fichier** seul.
+
+GitHub sert chaque fichier sous une seconde adresse, dite **brute** (*raw*),
+sur le domaine `raw.githubusercontent.com` :
+
+```
+https://github.com/Antony35/La-Recette-du-Rythme/blob/main/public/samples/s5/vocals/shout.wav
+https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/vocals/shout.wav
+```
+
+La première ouvre une page. La seconde renvoie le fichier seul : ouverte
+dans un navigateur, elle le **télécharge** au lieu de le lire, mais Strudel,
+lui, sait le lire.
+
+## Trouver l'adresse brute
+
+GitHub n'affiche cette adresse nulle part : on la **construit** à partir de
+celle de la page.
+
+1. **Ouvrez le fichier sur GitHub.** Depuis le dépôt, cliquez sur les
+   dossiers `public`, `samples`, `s5`, `vocals`, puis sur `shout.wav`.
+2. **Copiez l'adresse** de la page, dans la barre du navigateur.
+3. **Remplacez `github.com`** par `raw.githubusercontent.com`.
+4. **Retirez `/blob`** du chemin.
+
+Chaque morceau de l'adresse garde son sens : le propriétaire du dépôt
+(`Antony35`), le dépôt (`La-Recette-du-Rythme`), la branche (`main`), puis
+le chemin du fichier dans le dépôt.
+
+**Un piège : le bouton Raw.** Sur la page du fichier, GitHub propose un
+bouton **Raw**. Son lien commence par `github.com/…/raw/…` et redirige vers
+l'adresse brute, mais le navigateur interdit à Strudel de suivre cette
+redirection : le son reste **muet**, sans erreur dans l'éditeur. Écrivez
+toujours l'adresse en `raw.githubusercontent.com`.
+
+Pour `samples()`, on n'a besoin que de l'adresse du **dossier** commun à
+tous les sons : on coupe l'adresse brute juste après `s5/`.
+
+## Un premier son
+
+`samples()` reçoit deux arguments :
+
+1. un **objet** : chaque clé est le nom que vous taperez dans `s()`, chaque
+   valeur le chemin du fichier ;
+2. l'**adresse de base**, commune à tous les fichiers, qui finit par `/`.
+
+Strudel colle la base devant chaque chemin pour obtenir l'adresse complète.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\ns(\"shout ~ ~ ~\")"}
+	label="Un premier sample importé"
+/>
+
+Au premier lancement, Strudel télécharge le fichier : il peut manquer un ou
+deux cris le temps qu'il arrive. Ensuite, le son reste en mémoire.
+
+## Tout le pack
+
+On ajoute une ligne par fichier. Pour la grosse caisse et la caisse claire,
+le pack reprend les noms `bd` et `sd`, déjà connus de Strudel. Sans import,
+`s("bd")` joue la grosse caisse de Strudel ; après l'import, il joue celle du
+pack. Vos motifs de la séquence 2 restent les mêmes : seul le son change.
+
+La différence est **légère** : la grosse caisse du pack est plus grave et un
+peu moins forte. Sur des haut-parleurs d'ordinateur, elle s'entend à peine ;
+au casque, elle paraît plus ronde.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\ns(\"<bd sd shout>\")"}
+	label="Le pack complet"
+/>
+
+La règle est simple : un nom déjà connu de Strudel est **remplacé**, et le
+dernier import d'un nom l'emporte.
+
+## Vérifier chaque son
+
+Un nom mal écrit ne déclenche **aucune erreur** dans l'éditeur : le son se
+tait, c'est tout. Seule la console du navigateur affiche un message du type
+« sound shoot not found ».
+
+D'où une habitude à prendre : après un import, faites jouer **chaque nom**
+une fois. `<bd sd shout>` en fait entendre un par cycle. Si l'un d'eux reste
+muet, vérifiez dans l'ordre :
+
+1. le nom dans `s()`, comparé à la clé de l'objet ;
+2. le chemin, lettre par lettre : majuscules et tirets bas comptent ;
+3. la base, qui doit être une adresse brute, en
+   `raw.githubusercontent.com`, et finir par `/`.
+
+## À vous
+
+> Le bloc ci-dessous importe le pack, mais **deux erreurs** s'y sont
+> glissées : deux sons restent muets.
+>
+> 1. **Lancez le bloc** et repérez les sons qui manquent.
+> 2. **Corrigez les deux erreurs**, puis réévaluez avec `Ctrl + Entrée`.
+> 3. **Déclenchez un son personnel** : remplacez le motif par
+>    `s("bd bd sd shout")`.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocal/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\ns(\"<bd sn shout>\")"}
+	label="Votre import"
+/>
+
+<details>
+  <summary>Voir le corrigé</summary>
+
+**Le cri** ne sonne pas : le dossier s'appelle `vocals`, avec un `s`. Le
+chemin devient `'vocals/shout.wav'`.
+
+**La caisse claire** ne sonne pas : le motif appelle `sn`, alors que la clé
+de l'objet est `sd`. Le motif devient `"<bd sd shout>"`.
+
+Les deux erreurs sont silencieuses, mais pas pour la même raison. Le premier
+fichier n'a jamais été trouvé ; le second nom n'a jamais été déclaré.
+
+```js
+samples({
+  bd: 'drums/bd.wav',
+  sd: 'drums/sd.wav',
+  hhpercs: 'loops/hh_percs_loop.wav',
+  shout: 'vocals/shout.wav'
+}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')
+
+s("bd bd sd shout")
+```
+
+</details>

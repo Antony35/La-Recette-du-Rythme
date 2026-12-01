@@ -58,5 +58,17 @@
 	"progressif": {
 		"label": "progressif",
 		"definition": "Se dit d’un son qui monte doucement jusqu’à son volume maximal, comme un violon joué à l’archet. Dans Strudel : une attack longue."
+	},
+	"sample": {
+		"label": "sample",
+		"definition": "Enregistrement d’un son, rangé dans un fichier audio. Strudel le lit du début à la fin à chaque déclenchement."
+	},
+	"boucle": {
+		"label": "boucle",
+		"definition": "Sample de plusieurs mesures déjà jouées, fait pour être répété bout à bout sans trou (en anglais, loop)."
+	},
+	"sidechain": {
+		"label": "sidechain",
+		"definition": "Procédé qui baisse le volume d’une couche à chaque coup d’une autre, le plus souvent la basse sous la grosse caisse, puis le laisse remonter."
 	}
 }
