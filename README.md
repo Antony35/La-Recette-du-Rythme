@@ -396,7 +396,8 @@ un SVG, qui n'a rien à rastériser, ni pour une photo déjà à la bonne taille
 ## Sources
 
 Page `/sources`, alimentée par `src/content/sources.yaml`. **N'ajouter une source
-qu'après avoir vérifié son URL**, et renseigner `checkedAt` :
+qu'après avoir vérifié son URL**, et renseigner `checkedAt` (date de vérification)
+et `addedAt` (date d'ajout affichée sur la page pour le dernier ajout).
 
 ```yaml
 - id: strudel-first-sounds
@@ -406,6 +407,7 @@ qu'après avoir vérifié son URL**, et renseigner `checkedAt` :
   author: "…"                  # facultatif
   note: "…"                    # facultatif
   checkedAt: 2026-09-15
+  addedAt: 2026-09-15
 ```
 
 Une **affirmation sur une personne** (« mainteneuse du projet Strudel ») se

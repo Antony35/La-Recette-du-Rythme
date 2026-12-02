@@ -38,15 +38,13 @@ const groups = categories.map((category) => ({
 	entries: sources.filter((source) => source.data.category === category.id),
 }));
 
-// La date affichée est celle du contrôle le plus *ancien* : c'est elle qui dit
-// jusqu'où l'ensemble de la page est garanti.
-const oldestCheck = new Date(
-	Math.min(...sources.map((source) => source.data.checkedAt.getTime())),
+const latestAddition = Math.max(
+	...sources.flatMap(({ data }) => data.addedAt ? [data.addedAt.getTime()] : []),
 );
-const checkedOn = new Intl.DateTimeFormat("fr-FR", {
+const additionDateFormat = new Intl.DateTimeFormat("fr-FR", {
 	dateStyle: "long",
 	timeZone: "UTC",
-}).format(oldestCheck);
+});
 
 // Le domaine, affiché sous le titre : on voit où mène un lien avant de cliquer.
 const domain = (url: string) => new URL(url).hostname.replace(/^www\./, "");
@@ -60,8 +58,10 @@ const trail = [{ label: "Accueil", href: withBase("/") }, { label: "Sources" }];
 
         <h1 class="display-title mt-10 text-6xl sm:text-8xl">Sources</h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            Les documentations, vidéos et articles sur lesquels s'appuie le cours.
-            Chaque lien a été contrôlé le <strong class="text-ink">{checkedOn}</strong>.
+            Les documentations, vidéos, articles et samples sur lesquels s'appuie le cours.
+            {Number.isFinite(latestAddition) && (
+                <> Dernier ajout le <strong class="text-ink">{additionDateFormat.format(latestAddition)}</strong>.</>
+            )}
         </p>
 
         <div class="mt-14 flex flex-col gap-14">

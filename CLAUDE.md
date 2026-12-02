@@ -521,8 +521,9 @@ import drumKit from "@/assets/Drum_set.svg";
 modification d'un contenu de cours doit aussi figurer dans
 `src/content/sources.yaml`, dans la même modification.** Un lien dans le
 Markdown ne suffit pas. Réutiliser l'entrée existante si l'URL est déjà présente ;
-sinon, ajouter une entrée avec un `id` unique, `title`, `url`, `category` et
-`checkedAt` (date réelle de vérification), ainsi que `author` et `note` si utiles.
+sinon, ajouter une entrée avec un `id` unique, `title`, `url`, `category`,
+`checkedAt` (date réelle de vérification) et `addedAt` (date d'ajout), ainsi que
+`author` et `note` si utiles.
 Avant de terminer, vérifier que toutes les sources du contenu ajouté ou modifié
 sont bien présentes dans ce fichier, sans doublons.
 
@@ -531,7 +532,7 @@ rubrique. **Chaque URL est contrôlée avant d'être ajoutée** et `checkedAt`
 reçoit la date : HTTP 200 pour une page, API oEmbed de YouTube pour une vidéo
 (elle renvoie aussi le vrai titre et l'auteur). Medium répond 403 aux robots :
 URL confirmée par un index de recherche, dit dans la `note`. La page affiche la
-date du contrôle **le plus ancien**.
+date `addedAt` la plus récente.
 
 Une rubrique peut porter une `description` (facultative, dans
 `layouts/Sources.astro`) quand son intitulé ne suffit pas — un nom propre ne dit

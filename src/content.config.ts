@@ -135,6 +135,7 @@ const sources = defineCollection({
 		note: z.string().min(1).optional(),
 		/** Date du dernier contrôle de l'URL. */
 		checkedAt: z.coerce.date(),
+		addedAt: z.coerce.date().optional(),
 	}),
 });
 
