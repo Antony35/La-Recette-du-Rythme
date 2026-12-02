@@ -129,6 +129,7 @@ const sources = defineCollection({
 			"articles",
 			"tutoriels",
 			"illustrations",
+			"samples",
 		]),
 		author: z.string().min(1).optional(),
 		note: z.string().min(1).optional(),

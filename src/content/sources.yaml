@@ -586,3 +586,24 @@
     seuls. Servis depuis le dépôt du cours, en adresse brute
     (raw.githubusercontent.com) dans les blocs de la séquence 5.
   checkedAt: 2026-11-30
+
+- id: drums-that-knock-x
+  title: "Drums That Knock X"
+  url: "https://splice.com/sounds/packs/decap-knock-audio/decap-drums-that-knock-x/samples"
+  category: samples
+  author: "DECAP (Knock Audio)"
+  checkedAt: 2026-12-02
+
+- id: drums-that-knock-11
+  title: "Drums That Knock 11"
+  url: "https://splice.com/sounds/packs/decap-knock-audio/drums-that-knock-11/samples"
+  category: samples
+  author: "DECAP (Knock Audio)"
+  checkedAt: 2026-12-02
+
+- id: oliver-power-tools-iii
+  title: "Power Tools Sample Pack III"
+  url: "https://splice.com/sounds/packs/splice/oliver-vol-3/samples"
+  category: samples
+  author: "Oliver"
+  checkedAt: 2026-12-02
