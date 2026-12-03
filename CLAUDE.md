@@ -434,38 +434,28 @@ imports et avant l'accroche. Il n'y a pas de vidéo de séquence. Le plan comple
 même dossier.
 
 - **Tournées** : présentation de l'équipe et du cours (`layouts/Home.astro`,
-  `intro-v1.mp4`), prérequis et test de positionnement (1.1, `pre-requis.mp4`),
-  histoire du live coding (1.2, `histoire-du-live-coding.mp4`, 1 min, montée
-  dans Kdenlive : frise et bandeau défilant, crédits à l'écran, musique Pixabay),
-  le REPL (1.3, `le-repl.mp4`, 1 min 30, intro REPL en images puis Strudel à
-  l'écran), notes anglaises et drum kit (1.4,
-  `notes-anglaises-et-drum-kit.mp4`, 1 min 15, lettres une à une et une fiche
-  par son), une gamme complète (1.5, `une-gamme-complete.mp4`, 1 min 30, claviers
-  des hauteurs et des dièses, piano roll sur strudel.cc), et toute la séquence 2 : premiers sons (2.1, `premiers-sons.mp4`,
-  1 min 50), mini-notation (2.2, `mini-notation.mp4`, 1 min 25), changer de
-  drum kit (2.3, `changer-de-drum-kit.mp4`, 1 min 15), superposer des pistes
-  (2.4, `superposer-des-pistes.mp4`, 2 min 20) et les aides visuelles (2.5,
-  `aides-visuelles.mp4`, 1 min 40), et toute la séquence 3 : reprendre la
-  rythmique (3.1, `reprendre-la-rythmique.mp4`, 1 min), `note()` et les
-  octaves (3.2, `jouer-des-hauteurs.mp4`, 1 min 50), les synthés natifs (3.3,
-  `synthes-natifs.mp4`, 1 min 55), composer avec les gammes (3.4,
-  `composer-avec-les-gammes.mp4`, 2 min 20), ajouter un pad (3.5,
-  `ajouter-un-pad.mp4`, 1 min 55) et assembler les trois couches (3.6,
-  `assembler-les-couches.mp4`, 1 min 45). Toutes sous-titrées sur boîte
-  noire, via `components/Video.astro`.
+  `intro-v1.mp4`), prérequis (1.1, `pre-requis.mp4`) et **toutes les
+  sous-séances des séquences 1 à 5**. Le fichier porte le nom de la page :
+  `parts/resonance.mdx` → `public/videos/resonance.mp4`. Durées réelles dans
+  `scripts-video/PLAN-VIDEOS.md`. Toutes sous-titrées sur boîte noire, via
+  `components/Video.astro`.
+- **Montage par script depuis le 2026-12-03** (hors dépôt,
+  `~/Documents/FYC/_commun/auto/`) : le code est tapé en direct dans
+  strudel.cc par un navigateur piloté, la voix est celle d'Antony, débruitée.
+  Sont refaites ainsi les 1.2 à 1.5, les S2, S3 et S5, et les 4.2 à 4.6. La
+  1.1, la 4.1 et l'accueil restent les montages d'origine.
 - **À tourner** : `components/VideoPlaceholder.astro` en occupe exactement la
   place (16/9, aplat `night`, « Ici vidéo » en `lemon`), avec titre, durée et
-  format. Absent de la S3, il revient sur les six vidéos de la S4. L'ADSR,
+  format. Il reste sur les pages de la S6. L'ADSR,
   d'abord prévue en une vidéo de 8 min placée en 4.1, est passée en deux
   vidéos de 4 min, une par page (décision d'Antony, 2026-11-20 : **une vidéo
   par sous-séance**). Le cahier des charges fixe 8 min **au maximum** et
   « 1/3 vidéo » sur l'ensemble ; il n'impose aucune vidéo de 8 min. Le jour du
   tournage, on remplace l'emplacement par `<Video>` au même endroit.
 - **Le son de Strudel est capturé trop bas** par OBS (−31 à −44 LUFS quand il
-  joue seul, contre −19 pour la voix). Dans les projets 3.4, 3.5 et 3.6,
-  un effet Volume sur la piste audio des captures le remonte : +6 dB sous
-  la voix, +12 à +20 dB dans les silences de la voix. À prévoir dès le
-  montage pour les séquences suivantes.
+  joue seul, contre −19 pour la voix). Le montage par script ramène chaque
+  passage joué au niveau de la voix ; dans Kdenlive, il faut le remonter à la
+  main.
 - **La vidéo montre, elle ne résume pas la page** : le cahier des charges veut
   un contenu vidéo différent du texte. Seule exception : la 1.2 (histoire,
   images d'archives).
@@ -881,13 +871,10 @@ déclare **uniquement ce que le projet appelle vraiment**. En ajouter un usage
 
 ## Écarts connus (état au 2026-11-18)
 
-- **Séquences 1 à 5 rédigées** (1.1 à 1.5, 2.1 à 2.5, 3.1 à 3.6, 4.1 à
-  4.6, 5.1 à 5.6), chacune partie avec son quiz. Les trois autres séquences ont titre,
-  objectif, niveau, durée et équipement, **sans corps**. Les vidéos de la S4
-  sont à tourner ; leurs scripts sont prêts (`scripts-video/S4-sound-design.md`,
-  2026-11-21), comme ceux de la S5 (`scripts-video/S5-studio-personnel.md`,
-  2026-12-01 : six vidéos, environ 15 min). Règle propre à la S4 : la voix annonce le geste, puis le
-  curseur bouge en silence.
+- **Séquences 1 à 6 rédigées** (1.1 à 1.5, 2.1 à 2.5, 3.1 à 3.6, 4.1 à
+  4.6, 5.1 à 5.6, 6.1 à 6.6), chacune partie avec son quiz. Les deux autres séquences ont titre,
+  objectif, niveau, durée et équipement, **sans corps**. Règle des
+  vidéos de la S4 : la voix annonce le geste, puis le curseur bouge en silence.
 - **La S4 enseigne `slider()`**, sur décision d'Antony (2026-11-18), alors que
   la scénarisation le réservait à la 7.1 (« Les sliders »). La 7.1 devra
   repartir de l'acquis : piloter en direct, choisir ses bornes, plutôt que
@@ -907,10 +894,10 @@ déclare **uniquement ce que le projet appelle vraiment**. En ajouter un usage
 - **Contenu repris de zéro** d'après la scénarisation : 8 séquences (15 h).
   Les états « à venir » et « contenu en cours de rédaction » restent visibles
   pour les séquences 4 à 8.
-- **Niveau sonore des vidéos inégal** : −13 LUFS (1.1), −19 (1.2), −18 (1.3), −19 (1.4), −20 (1.5), −23
-  (accueil). Toutes les vidéos des S2 et S3 sont à −16 LUFS, pics sous −1 dB, via
-  `~/Documents/FYC/normaliser-volume.sh` (hors dépôt, original gardé dans
-  `avant-volume/`). Viser −16 LUFS pour les suivantes.
+- **Niveau sonore des vidéos** : −16 LUFS partout, sauf la 1.1 (−13),
+  l'accueil (−23) et la 4.1 (−17,5). Les 4.1 et 4.3 ont des pics au-dessus de
+  −1 dB. Viser −16 LUFS pour les suivantes ; `loudnorm` en mode dynamique
+  peut créer des pics sur les sons percussifs (+0,9 dB mesuré en 5.3).
 - Les **niveaux** (1 : S1–S3, 2 : S4–S5, 3 : S6–S8) sont une lecture de la
   vidéo de présentation, pas un découpage écrit dans la scénarisation : à valider.
 - Les références historiques de la scénarisation (Xenakis, George Lewis,

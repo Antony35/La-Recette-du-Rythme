@@ -373,9 +373,9 @@ place exacte (16/9) avec titre, durée et format de tournage :
 <VideoPlaceholder title="Le REPL" duration="2 min" format="…" />
 ```
 
-Tournées : présentation du cours (accueil), prérequis (1.1), histoire du
-live coding (1.2), REPL (1.3), notes anglaises (1.4), gamme (1.5) et les séquences 2 et 3 en entier (2.1 à 2.5, 3.1 à 3.6). À tourner : à
-partir de la séquence 4, dont les pages portent déjà leurs emplacements.
+Tournées : présentation du cours (accueil) et les séquences 1 à 5 en entier.
+À tourner : à partir de la séquence 6, dont les pages portent déjà leurs
+emplacements.
 
 ## Images
 

@@ -1,7 +1,7 @@
 # Plan des vidéos du cours
 
 **Une vidéo courte par sous-séance**, placée en tête de la page, juste avant le
-texte. Environ **2 h 10 prévues**, pour en garder au moins 1 h 30 si les
+texte. Environ **2 h prévues**, pour en garder au moins 1 h 30 si les
 vidéos sortent plus courtes que prévu (diction plus rapide, coupes au montage).
 
 Le cahier des charges demande « environ 1 h 30 de vidéo », des vidéos de
@@ -47,21 +47,21 @@ comparer des sons à l'oreille, **8 min** pour un sujet complexe ou une correcti
 
 | Sous-séance | Ce que la vidéo montre | Durée | Statut |
 |---|---|---|---|
-| 1.1 Test de positionnement | les prérequis et le test | 2 min 30 | ✅ tournée |
-| 1.2 Histoire du live coding | la frise en images d'archives (exception : reprend le texte) | 1 min | ✅ tournée |
-| 1.3 Le REPL | REPL expliqué, `s("bd*4")` puis `*8`, Ctrl + Entrée | 1 min 30 | ✅ tournée |
-| 1.4 Notes anglaises et drum kit | les codes de batterie à l'oreille, le piège de la faute de frappe | 1 min 15 | ✅ tournée |
-| 1.5 Une gamme complète | la gamme, `c4`, les hauteurs `c2`→`c7`, le dièse | 1 min 30 | ✅ tournée |
+| 1.1 Test de positionnement | les prérequis et le test | 1 min 20 | ✅ tournée |
+| 1.2 Histoire du live coding | la frise en images d'archives (exception : reprend le texte) | 1 min 05 | ✅ tournée |
+| 1.3 Le REPL | REPL expliqué, `s("bd*4")` puis `*8`, Ctrl + Entrée | 1 min 45 | ✅ tournée |
+| 1.4 Notes anglaises et drum kit | les codes de batterie à l'oreille, le piège de la faute de frappe | 1 min 55 | ✅ tournée |
+| 1.5 Une gamme complète | la gamme, `c4`, les hauteurs `c2`→`c7`, le dièse | 1 min 55 | ✅ tournée |
 
 ### S2 — Rythme
 
 | Sous-séance | Ce que la vidéo montre | Durée | Statut |
 |---|---|---|---|
-| 2.1 Premiers sons | pourquoi `bd`, `sd`, `hh` (grave, milieu, aigu), le cycle se partage en 2 puis 4, valse en 3 temps, techno en 4 | 1 min 50 | ✅ tournée |
-| 2.2 Mini-notation | `*`, `~`, `[ ]` sur un même motif ; erreur de syntaxe contre son inconnu | 1 min 25 | ✅ tournée |
-| 2.3 Changer de drum kit | le même motif sur 808, 909 et LinnDrum | 1 min 15 | ✅ tournée |
-| 2.4 Superposer des pistes | la virgule, `stack()`, puis le tempo avec `setcpm()` | 2 min 20 | ✅ tournée |
-| 2.5 Les aides visuelles | réparer deux erreurs en direct, à l'oreille et à l'œil | 1 min 40 | ✅ tournée |
+| 2.1 Premiers sons | pourquoi `bd`, `sd`, `hh` (grave, milieu, aigu), le cycle se partage en 2 puis 4, valse en 3 temps, techno en 4 | 2 min 20 | ✅ tournée |
+| 2.2 Mini-notation | `*`, `~`, `[ ]` sur un même motif ; erreur de syntaxe contre son inconnu | 2 min 05 | ✅ tournée |
+| 2.3 Changer de drum kit | le même motif sur 808, 909 et LinnDrum | 1 min 45 | ✅ tournée |
+| 2.4 Superposer des pistes | la virgule, `stack()`, puis le tempo avec `setcpm()` | 2 min 40 | ✅ tournée |
+| 2.5 Les aides visuelles | réparer deux erreurs en direct, à l'oreille et à l'œil | 2 min 15 | ✅ tournée |
 
 ### S3 — Harmonie de base
 
@@ -69,38 +69,39 @@ Scripts prêts : `S3-harmonie-de-base.md`.
 
 | Sous-séance | Ce que la vidéo montre | Durée | Statut |
 |---|---|---|---|
-| 3.1 Reprendre la rythmique | le morceau final en ouverture, puis couper une piste avec `//` et Ctrl + / | 1 min | ✅ tournée |
-| 3.2 `note()` et les octaves | quatre notes, puis la même suite une octave plus haut | 1 min 50 | ✅ tournée |
-| 3.3 Les synthés natifs | une mélodie, quatre formes d'onde, à l'oreille | 1 min 55 | ✅ tournée |
-| 3.4 Composer juste avec les gammes | improviser en ne changeant que les index | 2 min 20 | ✅ tournée |
-| 3.5 Ajouter un pad | deux accords tenus sous la rythmique | 1 min 55 | ✅ tournée |
-| 3.6 Assembler les trois couches | équilibrer les volumes, couche par couche | 1 min 45 | ✅ tournée |
+| 3.1 Reprendre la rythmique | le morceau final en ouverture, puis couper une piste avec `//` et Ctrl + / | 2 min 05 | ✅ tournée |
+| 3.2 `note()` et les octaves | quatre notes, puis la même suite une octave plus haut | 2 min 30 | ✅ tournée |
+| 3.3 Les synthés natifs | une mélodie, quatre formes d'onde, à l'oreille | 2 min 35 | ✅ tournée |
+| 3.4 Composer juste avec les gammes | improviser en ne changeant que les index | 3 min 15 | ✅ tournée |
+| 3.5 Ajouter un pad | deux accords tenus sous la rythmique | 2 min 50 | ✅ tournée |
+| 3.6 Assembler les trois couches | équilibrer les volumes, couche par couche | 2 min 35 | ✅ tournée |
 
 ### S4 — Sound design
 
-Pages rédigées, avec leurs emplacements vidéo. Scripts prêts :
-`S4-sound-design.md`. Le morceau
+Scripts : `S4-sound-design.md`. Le morceau
 montré est celui de la page 4.6 (notes en lettres : pluck, sub et pad du code S4 de l'équipe).
 
-| Sous-séance | Ce que la vidéo montre | Durée |
-|---|---|---|
-| 4.1 Attack et decay | le pluck brut adouci par l'attaque, puis une note longue pour entendre le decay en entier ; finit sur un son court et doux | 4 min |
-| 4.2 Sustain et release | reprend le son de la 4.1 : le sustain le fait tenir, le release le prolonge jusqu'à la nappe ; puis le sub, les quatre réglages ensemble | 4 min |
-| 4.3 Filtres passe-bas et passe-haut | balayer la fréquence de coupure pendant la lecture | 3 min |
-| 4.4 Résonance | pousser la résonance, puis revenir à un réglage musical | 2 min |
-| 4.5 Reverb et delay | doser l'espace sans noyer le mix | 3 min |
-| 4.6 Sculpter sa musique | le morceau de la séquence, couche par couche | 3 min |
+| Sous-séance | Ce que la vidéo montre | Durée | Statut |
+|---|---|---|---|
+| 4.1 Attack et decay | le pluck brut adouci par l'attaque, puis une note longue pour entendre le decay en entier ; finit sur un son court et doux | 2 min 05 | ✅ tournée |
+| 4.2 Sustain et release | reprend le son de la 4.1 : le sustain le fait tenir, le release le prolonge jusqu'à la nappe ; puis le sub, les quatre réglages ensemble | 3 min | ✅ tournée |
+| 4.3 Filtres passe-bas et passe-haut | balayer la fréquence de coupure pendant la lecture | 2 min 40 | ✅ tournée |
+| 4.4 Résonance | pousser la résonance, puis revenir à un réglage musical | 1 min 45 | ✅ tournée |
+| 4.5 Reverb et delay | doser l'espace sans noyer le mix | 2 min 45 | ✅ tournée |
+| 4.6 Sculpter sa musique | le morceau de la séquence, couche par couche | 2 min 10 | ✅ tournée |
 
 ### S5 — Studio personnel
 
-| Sous-séance | Ce que la vidéo montre | Durée |
-|---|---|---|
-| 5.1 Le pack de samples | parcourir le dépôt et écouter chaque famille | 2 min |
-| 5.2 Importer des samples | de l'adresse brute sur GitHub au premier son dans Strudel | 3 min |
-| 5.3 Une rythmique avec ses sons | kick, snare et hi-hat refaits avec le pack | 2 min |
-| 5.4 Une basse en boucle | la basse sur la rythmique, puis un changement de tempo avec et sans `.fit()` | 3 min |
-| 5.5 Une voix et une variation | le cri en fin de phrase, puis le break de caisse claire sur la 8e mesure | 2 min |
-| 5.6 Composer sa musique | assembler et équilibrer, en accéléré, puis le curseur du sidechain | 3 min |
+Scripts : `S5-studio-personnel.md`.
+
+| Sous-séance | Ce que la vidéo montre | Durée | Statut |
+|---|---|---|---|
+| 5.1 Le pack de samples | parcourir le dépôt et écouter chaque famille | 1 min 10 | ✅ tournée |
+| 5.2 Importer des samples | de l'adresse brute sur GitHub au premier son dans Strudel | 2 min | ✅ tournée |
+| 5.3 Une rythmique avec ses sons | kick, snare et hi-hat refaits avec le pack | 1 min 25 | ✅ tournée |
+| 5.4 Une basse en boucle | la basse sur la rythmique, puis un changement de tempo avec et sans `.fit()` | 2 min 10 | ✅ tournée |
+| 5.5 Une voix et une variation | le cri en fin de phrase, puis le break de caisse claire sur la 8e mesure | 2 min 10 | ✅ tournée |
+| 5.6 Composer sa musique | assembler et équilibrer, en accéléré, puis le curseur du sidechain | 2 min 05 | ✅ tournée |
 
 ### S6 — Fonctions avancées
 
@@ -150,18 +151,11 @@ Pas de vidéo dans 8.2 à 8.4 : elles donneraient la solution du cas pratique.
 
 ## Totaux
 
-| | Vidéos | Durée prévue |
+| | Vidéos | Durée |
 |---|---|---|
-| Déjà tournées | 7 | ~12 min 30 |
-| S1 et S2 (à tourner) | 4 | ~9 min |
-| S3 à S5 | 17 | ~47 min |
-| S6 à S8 | 16 | ~60 min |
-| **Total** | **44** | **~2 h 10** |
-
-Si toutes les vidéos sortent 25 % plus courtes que prévu, il reste environ
-1 h 40 : le minimum est tenu.
-
-**Pour le 4 décembre (S1 à S5) : 19 vidéos à tourner**, environ 56 min.
+| Tournées (accueil, S1 à S5) | 29 | ~1 h 02 |
+| S6 à S8 (prévues) | 16 | ~1 h |
+| **Total** | **45** | **~2 h** |
 
 ## Pour plus tard, si on est dans les temps
 
