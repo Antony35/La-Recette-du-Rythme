@@ -1,0 +1,88 @@
+---
+title: "Construire sa petite bibliothèque — réutiliser trois fonctions"
+sequence: "fonctions-avancees"
+order: 6
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder
+	title="Construire sa petite bibliothèque"
+	duration="2 min"
+	format="capture d’écran et voix off, avec les trois fonctions et un extrait du morceau final"
+/>
+
+Rassemblez vos trois fonctions au propre. Testez-les ensemble sur les cinq
+couches de la S5, puis gardez le code pour un autre morceau.
+
+## Pourquoi garder les fonctions ensemble
+
+Un fichier **bibliothèque** permet de retrouver vos outils. Pour chacun,
+un commentaire indique le geste musical et les paramètres à fournir.
+Dans `alternerCoupure()`, l’appel à `filtrePerso()` montre aussi la
+dépendance entre les deux fonctions.
+
+## Réécouter le morceau complet
+
+Ce bloc reprend le kick et son sidechain, la caisse claire et son break,
+la basse, les charlestons et la voix de la S5. Le filtre travaille sur
+la basse et les charlestons. La coupure des charlestons change toutes les
+quatre mesures.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\n// Caler un sample sur le nombre de mesures demandé.\nfunction reglerBoucle(cycles, motif) {\n  return motif.slow(cycles).fit()\n}\n\n// Régler ensemble la coupure et la résonance du passe-bas.\nfunction filtrePerso(coupure, resonance, motif) {\n  return motif.lpf(coupure).lpq(resonance)\n}\n\n// Alterner deux coupures par groupes de mesures.\nfunction alternerCoupure(cycles, ouvert, ferme, motif) {\n  const coupure = slowcat(ouvert, ferme).slow(cycles)\n  return filtrePerso(coupure, 1, motif)\n}\n\nregister('boucleCalee', reglerBoucle)\n\nkick: s(\"bd*4\")\n  .duckorbit(2).duckattack(0.34).duckdepth(slider(0.95, 0, 1))\n  .gain(0.9)\n\nsnare: s(\"~ sd ~ sd\")\n  .lastOf(8, x => x.fast(2))\n  .gain(0.75)\n\nbass: filtrePerso(1400, 1, s(\"bassloop\").boucleCalee(2))\n  .orbit(2).gain(0.8)\n\nhats: alternerCoupure(4, 6000, 850, s(\"hhpercs\").boucleCalee(4))\n  .gain(0.7)\n\nvocal: s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4)\n  .early(0.03).room(0.15).gain(0.7)"}
+	label="Le morceau de la séquence 5 avec les fonctions de la S6"
+/>
+
+## À vous
+
+> Préparez une version du morceau pour une phrase de **seize mesures à
+> 120 BPM**. Le bloc contient la base rythmique et le sidechain.
+>
+> 1. Créez `fonctions-strudel.js` avec les trois définitions du morceau de
+>    référence et l’appel à `register()`. Commentez le rôle des fonctions
+>    et l’unité de leurs réglages. Collez le code du fichier dans le bloc.
+> 2. Calez la basse et les charlestons avec `.boucleCalee()`. Filtrez
+>    la basse avec `filtrePerso()` et gardez le sidechain.
+> 3. Avec `alternerCoupure()`, faites jouer les charlestons ouverts
+>    pendant huit mesures, puis assombris pendant huit mesures.
+>    Déplacez le break de la caisse claire à la mesure 16.
+> 4. Écoutez jusqu’à la mesure 17. Sauvegardez le patch du morceau
+>    séparément de la bibliothèque.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(120 / 4)\n\n// Collez votre bibliothèque ici.\n\nkick: s(\"bd*4\").duckorbit(2).duckdepth(0.95).duckattack(0.34).gain(0.9)\nsnare: s(\"~ sd ~ sd\").lastOf(8, x => x.fast(2)).gain(0.75)\nbass: s(\"bassloop\").slow(2).fit().orbit(2).gain(0.8)\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)"}
+	label="Votre version à 120 BPM"
+/>
+
+<details>
+  <summary>Voir le corrigé et vérifier sa bibliothèque</summary>
+
+Le fichier regroupe `reglerBoucle()`, `filtrePerso()` et
+`alternerCoupure()`. Copiez les trois définitions ensemble pour conserver
+le lien entre le filtre et l’alternance. Gardez l’import des samples,
+le tempo et les pistes dans le **patch** du morceau.
+
+Gardez le kick du bloc et remplacez les trois autres pistes par celles-ci.
+
+```js
+snare: s("~ sd ~ sd").lastOf(16, x => x.fast(2)).gain(0.75)
+bass: filtrePerso(1400, 1, s("bassloop").boucleCalee(2)).orbit(2).gain(0.8)
+hats: alternerCoupure(8, 6000, 850, s("hhpercs").boucleCalee(4)).gain(0.7)
+```
+
+| À vérifier | Ce que vous devez entendre |
+|---|---|
+| Boucles | La basse repart toutes les deux mesures et les charlestons toutes les quatre. |
+| Sidechain | Chaque coup de grosse caisse continue de creuser la basse. |
+| Transition | Les charlestons s’assombrissent à la mesure 9 et retrouvent leurs aigus à la mesure 17. |
+| Break | La caisse claire accélère uniquement à la mesure 16. |
+
+À 120 BPM, seize mesures durent **32 secondes**. Pour vérifier le
+retour des charlestons ouverts, laissez jouer un peu au-delà.
+
+</details>

@@ -1,0 +1,78 @@
+---
+title: "Créer un effet ou un outil personnel — faire varier une coupure"
+sequence: "fonctions-avancees"
+order: 5
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder
+	title="Créer un effet ou un outil personnel"
+	duration="3 min"
+	format="capture d’écran et voix off, avec une boucle ouverte puis assombrie"
+/>
+
+Faites varier le timbre des charlestons au fil du morceau. Vous allez
+écrire une fonction qui alterne deux coupures et réutilise le filtre de la 6.4.
+
+## Pourquoi écouter sur huit mesures
+
+Un événement lance la boucle de charlestons toutes les quatre mesures.
+Le filtre s’applique au départ de **chaque lecture**. Sur une phrase de
+huit mesures, écoutez la première boucle ouverte, puis la seconde assombrie.
+
+## Programmer deux réglages successifs
+
+```js
+function alternerCoupure(cycles, ouvert, ferme, motif) {
+  const coupure = slowcat(ouvert, ferme).slow(cycles)
+  return filtrePerso(coupure, 1, motif)
+}
+```
+
+`slowcat(ouvert, ferme)` alterne les deux fréquences, une par cycle.
+`.slow(cycles)` donne à chacune la durée voulue. Avec `4`, le niveau
+ouvert dure quatre mesures, puis le niveau fermé dure quatre mesures.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nfunction filtrePerso(coupure, resonance, motif) {\n  return motif.lpf(coupure).lpq(resonance)\n}\n\nfunction alternerCoupure(cycles, ouvert, ferme, motif) {\n  const coupure = slowcat(ouvert, ferme).slow(cycles)\n  return filtrePerso(coupure, 1, motif)\n}\n\nhats: alternerCoupure(4, 6000, 850, s(\"hhpercs\").slow(4).fit()).gain(0.7)"}
+	label="Une boucle ouverte, une boucle assombrie"
+/>
+
+## À vous
+
+> 1. Avant d’écouter, écrivez les coupures attendues aux mesures
+>    **1, 5 et 9**. Lancez le bloc et attendez la neuvième mesure.
+> 2. Passez le premier argument de `4` à `2`, en gardant la boucle à
+>    quatre mesures. Prévoyez la coupure de la mesure 5. Écoutez, puis
+>    rétablissez `4` et choisissez une coupure fermée entre **700 et
+>    1 500 Hz**.
+> 3. Dans le morceau de la S5, essayez la même fonction sur la caisse
+>    claire avec des groupes de **deux mesures**. Conservez le break.
+>    Comparez le résultat avec la version où seuls les charlestons
+>    changent, puis choisissez celle que vous gardez.
+
+<details>
+  <summary>Voir un repère d’écoute</summary>
+
+Dans le morceau final, les charlestons reviennent à `6000` Hz aux
+mesures 1 et 9, et passent à `850` Hz à la mesure 5. À la mesure 8,
+ils sont encore assombris quand la caisse claire joue son break.
+
+Avec des groupes de deux mesures, le réglage fermé couvre les mesures
+3 et 4. La boucle des charlestons a déjà démarré à la mesure 1. À son
+prochain départ, mesure 5, le filtre est de nouveau ouvert.
+
+La caisse claire, elle, joue plusieurs coups par mesure. Elle peut donc
+prendre une autre coupure dès la mesure 3. Pour garder le break, appliquez
+l’effet au motif qui contient déjà `.lastOf()`.
+
+```js
+snare: alternerCoupure(2, 6000, 1200, s("~ sd ~ sd").lastOf(8, x => x.fast(2)))
+  .gain(0.75)
+```
+
+</details>

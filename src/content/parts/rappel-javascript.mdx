@@ -1,0 +1,73 @@
+---
+title: "Rappel JavaScript — fonctions et paramètres"
+sequence: "fonctions-avancees"
+order: 1
+durationMinutes: 20
+---
+
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder
+	title="Rappel JavaScript"
+	duration="2 min"
+	format="capture d’écran et voix off, avec un essai dans la console du navigateur"
+/>
+
+Écrivez une fonction JavaScript, puis vérifiez ce qu’elle renvoie. Ce
+rappel vous servira à lire et à modifier les fonctions que vous utiliserez
+sur le morceau de la séquence 5.
+
+## Pourquoi donner un nom à un calcul
+
+Avec un **nom**, vous pouvez réutiliser le même calcul avec plusieurs
+valeurs. Si vos besoins changent, le calcul se modifie à un seul endroit.
+
+## Déclarer, appeler, récupérer le résultat
+
+Ouvrez les outils de développement du navigateur et sélectionnez l’onglet
+**Console**. Collez ce bloc, puis appuyez sur Entrée.
+
+```js
+function doubler(nombre) {
+  return nombre * 2
+}
+
+console.log(doubler(6))
+```
+
+`nombre` est le **paramètre** déclaré. `6` est l’**argument** donné à
+l’appel. La fonction **renvoie** `12` avec `return`, et `console.log()`
+l’affiche dans la console.
+
+Essayez ensuite `const resultat = doubler(8)` puis `console.log(resultat)`.
+Le résultat peut servir à la suite du programme.
+
+## À vous
+
+> 1. Écrivez `additionner(a, b)`. Avant de lancer les appels, prévoyez
+>    le résultat de `additionner(3, 5)` et de `additionner(-2, 5)`.
+> 2. Dans votre fonction, remplacez `return a + b` par
+>    `console.log(a + b)`. Essayez `doubler(additionner(3, 5))`.
+>    Pourquoi voyez-vous `8` dans la console puis `NaN` si vous affichez
+>    le résultat de l’appel complet ?
+> 3. Réparez `additionner()` pour que les deux fonctions puissent
+>    s’enchaîner et que l’appel complet renvoie `16`.
+
+<details>
+  <summary>Voir le corrigé</summary>
+
+```js
+function additionner(a, b) {
+  return a + b
+}
+
+console.log(additionner(3, 5))  // 8
+console.log(additionner(-2, 5)) // 3
+console.log(doubler(additionner(3, 5))) // 16
+```
+
+Avec `console.log(a + b)` seul, la fonction affiche `8` et renvoie
+`undefined`. `doubler()` reçoit alors `undefined` et la
+multiplication donne `NaN`. Avec `return`, elle reçoit bien `8`.
+
+</details>

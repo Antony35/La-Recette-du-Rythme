@@ -1,0 +1,79 @@
+---
+title: "Importer sa fonction dans Strudel — l’appeler sur un motif"
+sequence: "fonctions-avancees"
+order: 3
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder
+	title="Importer sa fonction dans Strudel"
+	duration="8 min"
+	format="capture d’écran et voix off, de la fonction JavaScript à la méthode appelée sur un motif"
+/>
+
+Réutilisez la fonction de la 6.2 dans un REPL Strudel. Vous allez
+l’enregistrer pour pouvoir l’appeler dans une chaîne de méthodes, comme
+`.fit()` ou `.gain()`.
+
+## Pourquoi enregistrer une fonction
+
+L’écriture `s("bassloop").boucleCalee(2).gain(0.8)` se lit dans l’ordre
+où vous travaillez la piste. Vous choisissez un son, vous calez la boucle,
+puis vous réglez son volume.
+
+## Donner un nom de méthode avec `register()`
+
+Placez la **définition** de la fonction en haut du REPL. Appelez ensuite
+`register()` avec le nom de la méthode entre guillemets, puis la fonction
+elle-même, sans parenthèses.
+
+```js
+function reglerBoucle(cycles, motif) {
+  return motif.slow(cycles).fit()
+}
+
+register('boucleCalee', reglerBoucle)
+```
+
+Strudel passe le motif à la fonction en **dernier** argument. Dans
+`.boucleCalee(2)`, vous écrivez uniquement `2`. Le motif vient de ce
+qui se trouve à gauche du point.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nfunction reglerBoucle(cycles, motif) {\n  return motif.slow(cycles).fit()\n}\n\nregister('boucleCalee', reglerBoucle)\n\nbass: s(\"bassloop\").boucleCalee(2).gain(0.8)\nhats: reglerBoucle(4, s(\"hhpercs\")).gain(0.7)"}
+	label="Appeler la fonction comme une méthode"
+/>
+
+## À vous
+
+> 1. Sur les charlestons, remplacez l’appel direct par `.boucleCalee(4)`.
+>    Réévaluez et vérifiez que les deux pistes restent calées.
+> 2. Renommez la méthode en `'calageS6'` dans `register()` et dans les
+>    deux appels, en gardant la définition `reglerBoucle()`. Si vous
+>    oubliez l’enregistrement dans un nouvel onglet Strudel, que
+>    manque-t-il pour que `.calageS6(4)` fonctionne ?
+> 3. Dans un REPL vide, collez le morceau de la S5, la définition de
+>    `reglerBoucle()` et l’enregistrement sous ce nouveau nom. Passez
+>    les deux boucles à `.calageS6()`. Vérifiez que le kick continue
+>    de creuser la basse et que le break de la caisse claire est toujours
+>    à la huitième mesure.
+
+<details>
+  <summary>Voir le corrigé</summary>
+
+```js
+register('calageS6', reglerBoucle)
+
+bass: s("bassloop").calageS6(2).orbit(2).gain(0.8)
+hats: s("hhpercs").calageS6(4).gain(0.7)
+```
+
+La définition se trouve au-dessus de `register()`, et le **nom
+enregistré** correspond à celui utilisé sur les deux pistes. Dans
+le morceau, conservez les réglages du sidechain sur le kick.
+
+</details>

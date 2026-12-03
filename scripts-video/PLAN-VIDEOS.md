@@ -104,6 +104,8 @@ montré est celui de la page 4.6 (notes en lettres : pluck, sub et pad du code S
 
 ### S6 — Fonctions avancées
 
+[Scripts de tournage de la S6](S6-fonctions-avancees.md)
+
 | Sous-séance | Ce que la vidéo montre | Durée |
 |---|---|---|
 | 6.1 Rappel JavaScript | une fonction, ses paramètres, sa valeur de retour | 2 min |

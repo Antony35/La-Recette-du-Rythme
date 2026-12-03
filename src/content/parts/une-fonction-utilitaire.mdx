@@ -1,0 +1,71 @@
+---
+title: "Une première fonction utilitaire — regrouper des réglages"
+sequence: "fonctions-avancees"
+order: 2
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder
+	title="Une première fonction utilitaire"
+	duration="2 min"
+	format="capture d’écran et voix off, de deux réglages répétés à un seul appel"
+/>
+
+Les boucles de la S5 se calent avec `.slow()` et `.fit()`. Regroupez
+ces deux réglages dans une fonction et vérifiez que le résultat sonne
+comme avant.
+
+## Pourquoi regrouper ces réglages
+
+La basse occupe deux mesures et les charlestons en occupent quatre.
+Il faut indiquer la **durée** de chaque boucle et adapter sa vitesse
+pour qu’elle la remplisse. Le nombre varie, les deux opérations restent les mêmes.
+
+## Écrire une fonction qui renvoie un motif
+
+```js
+function reglerBoucle(cycles, motif) {
+  return motif.slow(cycles).fit()
+}
+```
+
+Le premier paramètre est la durée en cycles. Le second est le **motif**
+créé par `s()`. La fonction renvoie le motif calé, sur lequel vous pouvez
+encore appeler `.gain()`.
+
+Dans le bloc, la basse utilise la fonction. Les charlestons gardent
+l’écriture de la S5.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nfunction reglerBoucle(cycles, motif) {\n  return motif.slow(cycles).fit()\n}\n\nbass: reglerBoucle(2, s(\"bassloop\")).gain(0.8)\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)"}
+	label="Caler les deux boucles"
+/>
+
+## À vous
+
+> 1. Remplacez `.slow(4).fit()` sur les charlestons par un appel à
+>    `reglerBoucle()`. Gardez le même volume et comptez quatre mesures
+>    entre deux départs.
+> 2. Enlevez `.fit()` **dans la fonction** et passez à **120 BPM**.
+>    Quelle piste laisse un trou la première ? Comptez jusqu’au
+>    prochain départ avant de rétablir `.fit()`.
+> 3. Gardez les deux appels. À 120 BPM, changez seulement le gain
+>    des charlestons. Vérifiez que vous pouvez modifier une piste
+>    sans toucher au calage partagé.
+
+<details>
+  <summary>Voir le corrigé</summary>
+
+```js
+hats: reglerBoucle(4, s("hhpercs")).gain(0.7)
+```
+
+À 120 BPM, les départs restent espacés de deux mesures pour la basse et de
+quatre pour les charlestons. Sans `.fit()`, la basse finit la première.
+La remettre dans la fonction recale les deux pistes en un seul changement.
+
+</details>

@@ -157,6 +157,23 @@
   note: "MDN (Mozilla Developer Network) : référence conseillée par le test de positionnement pour revoir les bases."
   checkedAt: 2026-09-15
 
+- id: mdn-fonctions-javascript
+  title: "Fonctions"
+  url: "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Functions"
+  category: documentation
+  author: "MDN Web Docs"
+  note: "Déclaration, paramètres, arguments et valeur de retour pour le rappel JavaScript de la 6.1."
+  checkedAt: 2026-12-02
+  addedAt: 2026-12-02
+
+- id: strudel-reference
+  title: "Reference"
+  url: "https://strudel.cc/reference/"
+  category: documentation
+  note: "En 6.3, register() ajoute une méthode et reçoit le motif en dernier argument. En 6.5, slowcat() alterne des motifs à raison d'un par cycle."
+  checkedAt: 2026-12-02
+  addedAt: 2026-12-02
+
 # --- Références de la partie Histoire du live coding -----------------------------
 - id: doepfer-a100-technical
   title: "Technical Details A-100"

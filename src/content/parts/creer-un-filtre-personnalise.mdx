@@ -1,0 +1,80 @@
+---
+title: "Créer un filtre personnalisé — coupure et résonance"
+sequence: "fonctions-avancees"
+order: 4
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder
+	title="Créer un filtre personnalisé"
+	duration="3 min"
+	format="capture d’écran et voix off, avec le même filtre réglé sur deux pistes"
+/>
+
+En S4, vous avez réglé séparément la coupure et la résonance d’un passe-bas.
+Réunissez-les dans une fonction et donnez à chaque boucle son propre réglage.
+
+## Pourquoi utiliser deux paramètres
+
+La **coupure** détermine à partir de quelle fréquence les aigus sont
+atténués. La **résonance** renforce la zone autour de cette fréquence.
+Vous pouvez assombrir la basse tout en laissant ressortir les charlestons.
+
+## Combiner `.lpf()` et `.lpq()`
+
+```js
+function filtrePerso(coupure, resonance, motif) {
+  return motif.lpf(coupure).lpq(resonance)
+}
+```
+
+Le premier nombre est la coupure en **hertz**. Le second règle la
+résonance. Commencez près de `1` et comparez à volume modéré.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nfunction filtrePerso(coupure, resonance, motif) {\n  return motif.lpf(coupure).lpq(resonance)\n}\n\nbass: filtrePerso(1400, 1, s(\"bassloop\").slow(2).fit()).gain(0.8)\nhats: filtrePerso(6000, 1, s(\"hhpercs\").slow(4).fit()).gain(0.7)"}
+	label="Deux boucles, deux réglages"
+/>
+
+## À vous
+
+> 1. Écoutez une boucle à la fois. Essayez **800 à 2 000 Hz** sur la basse
+>    et **2 000 à 8 000 Hz** sur les charlestons. Gardez une coupure par
+>    piste. À chaque essai, attendez que la boucle redémarre.
+> 2. Sans changer la coupure des charlestons, comparez les résonances
+>    `1` et `3`. Puis gardez la résonance et changez la coupure.
+>    Décrivez ce que vous entendez dans chaque comparaison.
+> 3. Écrivez votre version de `filtrePerso()` en ajoutant un réglage
+>    de passe-haut avec `.hpf()`. Ajoutez un paramètre
+>    `coupureGrave` et passez-le depuis les deux pistes. Écoutez la basse
+>    avec un réglage bas, puis essayez **300 à 800 Hz** pour entendre
+>    ce que vous retirez avant de ramener les graves.
+
+<details>
+  <summary>Voir un exemple de réglages</summary>
+
+Dans le morceau final, la basse utilise `1400` Hz et les charlestons
+s’ouvrent à `6000` Hz, avec une résonance de `1` sur les deux.
+À l’écoute, cherchez une basse plus ronde et des charlestons qui gardent
+leur attaque.
+
+Pour la version à deux filtres, le passe-haut coupe le bas et le
+passe-bas atténue le haut. Voici une écriture possible.
+
+```js
+function filtrePerso(coupureGrave, coupure, resonance, motif) {
+  return motif.hpf(coupureGrave).lpf(coupure).lpq(resonance)
+}
+
+bass: filtrePerso(40, 1400, 1, s("bassloop").slow(2).fit()).gain(0.8)
+hats: filtrePerso(300, 6000, 1, s("hhpercs").slow(4).fit()).gain(0.7)
+```
+
+Le morceau de référence de la 6.6 utilise la première version du filtre.
+Gardez votre variante à deux filtres pour la reprendre dans un autre patch.
+
+</details>
