@@ -443,7 +443,9 @@ même dossier.
   `~/Documents/FYC/_commun/auto/`) : le code est tapé en direct dans
   strudel.cc par un navigateur piloté, la voix est celle d'Antony, débruitée.
   Sont refaites ainsi les 1.2 à 1.5 et les S2 à S5 entières. Seuls la 1.1 et
-  l'accueil restent les montages d'origine.
+  l'accueil restent les montages d'origine. Le zoom lent sur les images passe
+  par le filtre `perspective` de ffmpeg, pas par `zoompan`, qui arrondit la
+  position au pixel entier et fait trembler l'image.
 - **À tourner** : `components/VideoPlaceholder.astro` en occupe exactement la
   place (16/9, aplat `night`, « Ici vidéo » en `lemon`), avec titre, durée et
   format. Il reste sur les pages de la S6. L'ADSR,
@@ -800,10 +802,15 @@ toutes les pages de la S5.
   la 5.3 le dit.
 - **`bass_loop_SC.wav` a un sidechain gravé** : creux d'environ 15 dB au
   début de chaque temps (enveloppe RMS comparée aux 32es de boucle). Il sert
-  au pattern de secours de la 5.6.
+  en 5.4, en 5.5 et dans le pattern de secours de la 5.6 : avec la basse
+  brute, le grave y était brouillon (Antony, 2026-12-03). Seule la 5.6
+  repart de `bass_loop.wav`, pour enseigner `.duckorbit()` ; jamais les deux
+  à la fois.
 - **Le sidechain en direct marche** : sortie coupée, grosse caisse en
   `postgain(0)`, basse seule sur l'orbite 2 : creux de 0 dB à `duckdepth(0)`,
-  ~7 dB à `0.5`, ~25 dB à `0.95`, ~32 dB à `1`. `duckattack` est le temps de
+  ~7 dB à `0.5`, ~25 dB à `0.95`, ~32 dB à `1`. **Le morceau utilise `0.62`**
+  (≈ 8 dB), réglé à l'oreille par Antony (2026-12-03) : `0.95`, la valeur de
+  Théo, était trop fort. `duckattack` est le temps de
   **remontée** (doc de Strudel), pas d'attaque.
 - **`shout.wav` atteint son maximum à 120 ms** : `.early(0.03)` (56 ms à
   128 BPM) rapproche l'accent du temps.
@@ -895,8 +902,7 @@ déclare **uniquement ce que le projet appelle vraiment**. En ajouter un usage
   Les états « à venir » et « contenu en cours de rédaction » restent visibles
   pour les séquences 4 à 8.
 - **Niveau sonore des vidéos** : −16 LUFS partout, sauf la 1.1 (−13) et
-  l'accueil (−23). La 4.3 a un pic au-dessus de −1 dB. Viser −16 LUFS pour les
-  suivantes ; `loudnorm` en mode dynamique peut créer des pics sur les sons percussifs (+0,9 dB mesuré en 5.3).
+  l'accueil (−23), pics sous −1 dB. Viser −16 LUFS pour les suivantes ; `loudnorm` en mode dynamique peut créer des pics sur les sons percussifs (+0,9 dB mesuré en 5.3).
 - Les **niveaux** (1 : S1–S3, 2 : S4–S5, 3 : S6–S8) sont une lecture de la
   vidéo de présentation, pas un découpage écrit dans la scénarisation : à valider.
 - Les références historiques de la scénarisation (Xenakis, George Lewis,
