@@ -83,7 +83,7 @@ montré est celui de la page 4.6 (notes en lettres : pluck, sub et pad du code S
 
 | Sous-séance | Ce que la vidéo montre | Durée | Statut |
 |---|---|---|---|
-| 4.1 Attack et decay | le pluck brut adouci par l'attaque, puis une note longue pour entendre le decay en entier ; finit sur un son court et doux | 2 min 05 | ✅ tournée |
+| 4.1 Attack et decay | le pluck brut, puis une note longue pour entendre l'attaque et le decay en entier ; finit sur le *pluck* réglé pour le morceau | 3 min 25 | ✅ tournée |
 | 4.2 Sustain et release | reprend le son de la 4.1 : le sustain le fait tenir, le release le prolonge jusqu'à la nappe ; puis le sub, les quatre réglages ensemble | 3 min | ✅ tournée |
 | 4.3 Filtres passe-bas et passe-haut | balayer la fréquence de coupure pendant la lecture | 2 min 40 | ✅ tournée |
 | 4.4 Résonance | pousser la résonance, puis revenir à un réglage musical | 1 min 45 | ✅ tournée |
@@ -153,7 +153,7 @@ Pas de vidéo dans 8.2 à 8.4 : elles donneraient la solution du cas pratique.
 
 | | Vidéos | Durée |
 |---|---|---|
-| Tournées (accueil, S1 à S5) | 29 | ~1 h 02 |
+| Tournées (accueil, S1 à S5) | 29 | ~1 h 04 |
 | S6 à S8 (prévues) | 16 | ~1 h |
 | **Total** | **45** | **~2 h** |
 

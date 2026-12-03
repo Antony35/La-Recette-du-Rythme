@@ -442,8 +442,8 @@ même dossier.
 - **Montage par script depuis le 2026-12-03** (hors dépôt,
   `~/Documents/FYC/_commun/auto/`) : le code est tapé en direct dans
   strudel.cc par un navigateur piloté, la voix est celle d'Antony, débruitée.
-  Sont refaites ainsi les 1.2 à 1.5, les S2, S3 et S5, et les 4.2 à 4.6. La
-  1.1, la 4.1 et l'accueil restent les montages d'origine.
+  Sont refaites ainsi les 1.2 à 1.5 et les S2 à S5 entières. Seuls la 1.1 et
+  l'accueil restent les montages d'origine.
 - **À tourner** : `components/VideoPlaceholder.astro` en occupe exactement la
   place (16/9, aplat `night`, « Ici vidéo » en `lemon`), avec titre, durée et
   format. Il reste sur les pages de la S6. L'ADSR,
@@ -894,10 +894,9 @@ déclare **uniquement ce que le projet appelle vraiment**. En ajouter un usage
 - **Contenu repris de zéro** d'après la scénarisation : 8 séquences (15 h).
   Les états « à venir » et « contenu en cours de rédaction » restent visibles
   pour les séquences 4 à 8.
-- **Niveau sonore des vidéos** : −16 LUFS partout, sauf la 1.1 (−13),
-  l'accueil (−23) et la 4.1 (−17,5). Les 4.1 et 4.3 ont des pics au-dessus de
-  −1 dB. Viser −16 LUFS pour les suivantes ; `loudnorm` en mode dynamique
-  peut créer des pics sur les sons percussifs (+0,9 dB mesuré en 5.3).
+- **Niveau sonore des vidéos** : −16 LUFS partout, sauf la 1.1 (−13) et
+  l'accueil (−23). La 4.3 a un pic au-dessus de −1 dB. Viser −16 LUFS pour les
+  suivantes ; `loudnorm` en mode dynamique peut créer des pics sur les sons percussifs (+0,9 dB mesuré en 5.3).
 - Les **niveaux** (1 : S1–S3, 2 : S4–S5, 3 : S6–S8) sont une lecture de la
   vidéo de présentation, pas un découpage écrit dans la scénarisation : à valider.
 - Les références historiques de la scénarisation (Xenakis, George Lewis,
