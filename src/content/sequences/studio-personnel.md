@@ -34,13 +34,13 @@ départ, pas des réponses. Réglez toujours à l'oreille.
 | `.lastOf(n, x => …)` | transforme la dernière mesure de chaque groupe de `n` | break : `8` |
 | `.firstOf(n, x => …)` | transforme la première mesure du groupe | début de phrase |
 
-**Sidechain** (5.6)
+**Sidechain** (5.6), avec `bass_loop.wav` ; `bass_loop_SC.wav` est déjà creusée
 
 | Écriture | Ce qu'elle fait |
 |---|---|
 | `.orbit(n)` | envoie la couche sur l'orbite `n` (basse : `2`) |
 | `.duckorbit(n)` | creuse l'orbite `n` à chaque coup (kick : `2`) |
-| `.duckdepth(d)` | profondeur, de `0` à `1` (`0.7` à `1`) |
+| `.duckdepth(d)` | profondeur, de `0` à `1` (`0.5` à `0.8`) |
 | `.duckattack(t)` | remontée, en secondes (`0.34`) |
 
 </details>

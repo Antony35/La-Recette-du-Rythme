@@ -92,7 +92,7 @@ moment où la phrase commence, pas quand elle se termine.
 
 <StrudelRepl
 	client:visible
-	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\")\n  .lastOf(8, x => x.fast(2))\n  .gain(0.75)\n\nbass: s(\"bassloop\").slow(2).fit().gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)\n\nvocal: s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4)\n  .early(0.03)\n  .room(0.15)\n  .gain(0.7)"}
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop_SC.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\")\n  .lastOf(8, x => x.fast(2))\n  .gain(0.75)\n\nbass: s(\"bassloop\").slow(2).fit().gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)\n\nvocal: s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4)\n  .early(0.03)\n  .room(0.15)\n  .gain(0.7)"}
 	label="La voix et le break"
 />
 
@@ -113,7 +113,7 @@ longtemps pour entendre le break.
 
 <StrudelRepl
 	client:visible
-	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n\nbass: s(\"bassloop\").slow(2).fit().gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)"}
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop_SC.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n\nbass: s(\"bassloop\").slow(2).fit().gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)"}
 	label="Votre voix et votre variation"
 />
 

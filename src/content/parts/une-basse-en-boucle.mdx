@@ -27,6 +27,17 @@ Celle du pack joue une seule note, un **do** (`c` en notation anglaise),
 répétée en rythme. Pas besoin de gamme ici : toute la couleur vient du
 rythme et du timbre.
 
+## Laquelle des deux basses ?
+
+Le pack contient deux versions de la boucle. On prend ici
+**`bass_loop_SC.wav`** : son volume se **creuse sur chaque temps**, là où
+tombe la grosse caisse. Les deux sons graves se laissent la place, et la
+grosse caisse reste nette.
+
+Avec `bass_loop.wav`, la version brute, ils sonneraient en même temps et le
+grave deviendrait flou. La 5.6 explique cet effet, le *sidechain*, et vous
+apprend à le fabriquer vous-même.
+
 ## Deux mesures, donc `.slow(2)`
 
 La boucle de basse dure deux mesures à 128 BPM. Même raisonnement qu'en 5.3 :
@@ -34,7 +45,7 @@ La boucle de basse dure deux mesures à 128 BPM. Même raisonnement qu'en 5.3 :
 
 <StrudelRepl
 	client:visible
-	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n\nbass: s(\"bassloop\").slow(2).gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).gain(0.7)"}
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop_SC.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n\nbass: s(\"bassloop\").slow(2).gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).gain(0.7)"}
 	label="La basse sur la rythmique"
 />
 
@@ -47,6 +58,9 @@ vitesse, quel que soit le tempo : la basse dure 3,75 secondes, point.
 de seconde trop tôt, se tait, puis repart : un trou à chaque boucle. À
 140 BPM, c'est l'inverse : la boucle n'a pas fini quand la suivante démarre,
 et les deux se chevauchent.
+
+Les creux de la basse se décalent eux aussi : ils ne tombent plus sous la
+grosse caisse, et le grave redevient flou.
 
 ## `.fit()` : la boucle suit le tempo
 
@@ -79,7 +93,7 @@ La boucle de charlestons reçoit le même traitement : `.slow(4).fit()`.
 
 <StrudelRepl
 	client:visible
-	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(120 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n\nbass: s(\"bassloop\").slow(2).gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).gain(0.7)"}
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop_SC.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(120 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\n\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n\nbass: s(\"bassloop\").slow(2).gain(0.8)\n\nhats: s(\"hhpercs\").slow(4).gain(0.7)"}
 	label="Votre basse calée"
 />
 
@@ -98,7 +112,8 @@ reparte.
 
 **Avec `.fit()`**, chaque boucle remplit exactement ses mesures. À 110 BPM,
 la basse ralentit et descend un peu ; à 140 BPM, elle accélère et monte un
-peu. Le calage, lui, reste parfait.
+peu. Le calage, lui, reste parfait, et les creux de la basse retombent sous
+la grosse caisse.
 
 Dans le morceau de la séquence, qui tourne à 128 BPM, `.fit()` ne change
 rien à l'oreille. On le garde quand même : c'est ce qui permet de changer de

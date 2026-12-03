@@ -186,6 +186,9 @@ dans `FYC/S5-studio-personnel/5.4-une-basse-en-boucle/3-images/`.
 | 2:15 → 2:45 | Remplacer `120` par `140`, `Ctrl + Entrée` | Et à 140… *(laisser entendre)* Toujours calée. Comme un disque qu'on accélère, la basse monte un peu : changer la vitesse change aussi la hauteur. |
 | 2:45 → 3:00 | Bloc « Votre basse calée » de la page 5.4 | À vous : à 120 BPM, repérez le trou, ajoutez `fit`, puis changez le tempo. Les boucles doivent rester calées. |
 
+La basse est **`bass_loop_SC.wav`**, déjà creusée sous chaque temps, en 5.4 et
+en 5.5. Seule la 5.6 repart de la version brute, pour montrer le sidechain.
+
 Code 1 (bloc « La basse sur la rythmique » de la page, **sans les
 `.gain()`**) :
 
@@ -193,7 +196,7 @@ Code 1 (bloc « La basse sur la rythmique » de la page, **sans les
 samples({
   bd: 'drums/bd.wav',
   sd: 'drums/sd.wav',
-  bassloop: 'loops/bass_loop.wav',
+  bassloop: 'loops/bass_loop_SC.wav',
   hhpercs: 'loops/hh_percs_loop.wav'
 }, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')
 
@@ -263,9 +266,9 @@ de sidechain, pour les coller un à un.
 | 0:15 → 1:00 | strudel.cc, **en accéléré** : coller l'import et le tempo, puis les blocs un à un, en coupant les autres avec `_`, et en réglant chaque `.gain()` | On assemble une couche à la fois, en coupant les autres avec un tiret bas devant leur nom. La *bass drum* d'abord : c'est la référence. Puis la *snare drum*, la basse, les *hi-hats*, le *shout*. |
 | 1:00 → 1:20 | Vitesse normale : le morceau complet, sans sidechain | *(laisser entendre)* Écoutez le grave : la *bass drum* et la basse s'y marchent dessus. |
 | 1:20 → 1:40 | `sidechain-1.png` | La solution s'appelle un **sidechain** : à chaque coup de *bass drum*, on baisse la basse, puis on la laisse remonter. La basse respire au rythme des temps. |
-| 1:40 → 2:15 | Ajouter `.orbit(2)` à la basse, puis `.duckorbit(2)`, `.duckattack(0.34)` et `.duckdepth(slider(0.95, 0, 1))` à la *bass drum*, `Ctrl + Entrée` | La basse passe sur l'orbite 2. Et c'est la *bass drum* qui commande : `duckorbit(2)` creuse l'orbite 2 à chaque coup. `duckattack`, c'est le temps de remontée : 0,34 seconde, moins qu'un temps. Et `duckdepth`, la profondeur, sur un curseur. |
-| 2:15 → 2:40 | Descendre le curseur de `duckdepth` jusqu'à 0, puis remonter vers 0.95 | *(laisser entendre)* |
-| 2:40 → 2:50 | Le curseur à 0.95 | Sans sidechain, la *bass drum* se noie. Avec, chaque coup ressort. |
+| 1:40 → 2:15 | Ajouter `.orbit(2)` à la basse, puis `.duckorbit(2)`, `.duckattack(0.34)` et `.duckdepth(slider(0.62, 0, 1))` à la *bass drum*, `Ctrl + Entrée` | La basse passe sur l'orbite 2. Et c'est la *bass drum* qui commande : `duckorbit(2)` creuse l'orbite 2 à chaque coup. `duckattack`, c'est le temps de remontée : 0,34 seconde, moins qu'un temps. Et `duckdepth`, la profondeur, sur un curseur. |
+| 2:15 → 2:40 | Descendre le curseur de `duckdepth` jusqu'à 0, puis remonter vers 0.62 | *(laisser entendre)* |
+| 2:40 → 2:50 | Le curseur à 0.62 | Sans sidechain, la *bass drum* se noie. Avec, chaque coup ressort. |
 | 2:50 → 3:00 | Bloc « Votre morceau » de la page 5.6, puis le *pattern* de secours déplié | À vous : composez votre morceau avec le pack. Si vous bloquez, un *pattern* de secours vous attend sous l'exercice. |
 
 Code final : le bloc « Le morceau de la séquence 5 » de la page 5.6, tel
@@ -277,8 +280,10 @@ mesure. En bas, le volume de la basse : à plat (« sans sidechain »), puis
 creusé sous chaque coup et remontant avant le suivant (« avec sidechain »),
 le creux en `pulse`. Une flèche courte sous le premier creux : « 0,34 s ».
 
-La vidéo ne montre pas `bass_loop_SC.wav` : la page le présente avec le
-*pattern* de secours, et il s'entend mal en vidéo.
+Le code importe `bass_loop.wav`, la basse brute. Le morceau sans sidechain ne
+tourne que le temps d'entendre le problème ; la vidéo finit sur un long passage
+avec le sidechain. La page explique le passage de `bass_loop_SC.wav` à la
+version brute.
 
 ---
 

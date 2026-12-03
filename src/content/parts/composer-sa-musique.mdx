@@ -38,10 +38,15 @@ Le pack contient deux boucles de basse. `bass_loop_SC.wav` (*SC* pour
 *sidechain*) est la même boucle, avec le sidechain **déjà appliqué** à
 l'enregistrement : son volume se creuse sur chaque temps.
 
-C'est simple, mais figé. Le creux est toujours le même, et il ne suit la
-grosse caisse que si celle-ci reste sur les quatre temps.
+C'est elle que vous utilisez depuis la 5.4. C'est simple, mais figé : le
+creux est toujours le même, et il ne suit la grosse caisse que si celle-ci
+reste sur les quatre temps.
 
 ## Le sidechain en direct
+
+On repart donc de la version brute, **`bass_loop.wav`**, et c'est Strudel qui
+la creuse. Choisissez l'un ou l'autre : avec `bass_loop_SC.wav` **et** le
+sidechain de Strudel, la basse serait creusée deux fois.
 
 Strudel sait faire le sidechain lui-même, en trois réglages posés sur la
 **grosse caisse**, la couche qui commande :
@@ -49,14 +54,14 @@ Strudel sait faire le sidechain lui-même, en trois réglages posés sur la
 | Fonction | Rôle | Dans le morceau |
 |---|---|---|
 | `.duckorbit()` | l'<CourseTerm term="orbite" /> à baisser à chaque coup | `2` |
-| `.duckdepth()` | la profondeur du creux, de `0` (aucun) à `1` (le plus profond) | `0.95` |
+| `.duckdepth()` | la profondeur du creux, de `0` (aucun) à `1` (le plus profond) | `0.62` |
 | `.duckattack()` | le temps que met le volume à remonter, en secondes | `0.34` |
 
 La basse, elle, passe sur l'orbite visée : `.orbit(2)`. Le reste du morceau
 reste sur l'orbite 1 et n'est pas touché.
 
 ```js
-kick: s("bd*4").duckorbit(2).duckdepth(0.95).duckattack(0.34)
+kick: s("bd*4").duckorbit(2).duckdepth(0.62).duckattack(0.34)
 bass: s("bassloop").slow(2).fit().orbit(2)
 ```
 
@@ -71,12 +76,14 @@ curseur, et les volumes qui les équilibrent.
 
 <StrudelRepl
 	client:visible
-	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\n// grosse caisse : commande le sidechain de l'orbite 2\nkick: s(\"bd*4\")\n  .duckorbit(2)\n  .duckattack(0.34)\n  .duckdepth(slider(0.95, 0, 1))\n  .gain(0.9)\n\n// caisse claire : break sur la huitième mesure\nsnare: s(\"~ sd ~ sd\")\n  .lastOf(8, x => x.fast(2))\n  .gain(0.75)\n\n// basse : deux mesures, sur l'orbite 2\nbass: s(\"bassloop\").slow(2).fit()\n  .orbit(2)\n  .gain(0.8)\n\n// charlestons et percussions : quatre mesures\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)\n\n// voix : à la fin de chaque groupe de quatre mesures\nvocal: s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4)\n  .early(0.03)\n  .room(0.15)\n  .gain(0.7)"}
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\n// grosse caisse : commande le sidechain de l'orbite 2\nkick: s(\"bd*4\")\n  .duckorbit(2)\n  .duckattack(0.34)\n  .duckdepth(slider(0.62, 0, 1))\n  .gain(0.9)\n\n// caisse claire : break sur la huitième mesure\nsnare: s(\"~ sd ~ sd\")\n  .lastOf(8, x => x.fast(2))\n  .gain(0.75)\n\n// basse : deux mesures, sur l'orbite 2\nbass: s(\"bassloop\").slow(2).fit()\n  .orbit(2)\n  .gain(0.8)\n\n// charlestons et percussions : quatre mesures\nhats: s(\"hhpercs\").slow(4).fit().gain(0.7)\n\n// voix : à la fin de chaque groupe de quatre mesures\nvocal: s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4)\n  .early(0.03)\n  .room(0.15)\n  .gain(0.7)"}
 	label="Le morceau de la séquence 5"
 />
 
 Glissez le curseur de `duckdepth` jusqu'à `0` : la basse redevient continue,
 et la grosse caisse se noie dedans. Remontez-le : chaque coup ressort.
+Poussez-le jusqu'à `1` : la basse disparaît sous chaque coup, l'effet est
+trop fort.
 
 ## La méthode pour mixer
 
@@ -101,6 +108,9 @@ On reprend la méthode de la 3.6 et de la 4.6 :
 > 4. **Équilibrez** avec `.gain()`, une couche à la fois.
 > 5. **Livrez votre morceau** : enregistrez le code dans votre fichier texte,
 >    à côté de ceux des séquences 3 et 4.
+
+Le bloc importe la basse **brute** : sans `.duckorbit()` sur la grosse caisse
+et `.orbit(2)` sur la basse, le grave sera flou.
 
 <StrudelRepl
 	client:visible
@@ -146,8 +156,8 @@ plus haut sur cette page. Vérifiez le vôtre avec ces quatre questions.
 - **Chaque couche s'entend-elle ?** Coupez-les une à une avec `_` : chacune
   doit manquer quand elle se tait.
 - **La grosse caisse ressort-elle ?** Avec le sidechain, chaque coup doit
-  passer devant la basse. Une profondeur **entre `0.7` et `1`** marche en
-  général ; pour le morceau de la séquence, nous avons retenu `0.95`.
+  passer devant la basse. Une profondeur **entre `0.5` et `0.8`** marche en
+  général ; pour le morceau de la séquence, nous avons retenu `0.62`.
 - **La variation s'entend-elle ?** Laissez tourner au moins huit mesures,
   soit 15 secondes à 128 BPM.
 - **Les boucles restent-elles calées ?** Changez le tempo : avec `.fit()`,
