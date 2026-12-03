@@ -32,11 +32,18 @@ présente comme « le morceau de la séquence », jamais comme « le morceau de
 l'équipe ». On en entend une couche par vidéo ; la 4.6 les réunit. Le code
 final est celui de la page 4.6.
 
-**Images.** Même style que la S3 : fond `night`, titre jaune en Archivo. Deux
-schémas existent déjà dans les pages et se capturent tels quels : l'enveloppe
-ADSR (4.1, 4.2) et les zones de fréquences (4.3). Les images seront rangées
-dans `FYC/S4-sound-design/<sous-séance>/3-images/` et générées une fois ces
-scripts validés.
+**Images.** Même style que la S3 : fond `night`, titre jaune en Archivo. Elles
+sont rangées dans `FYC/S4-sound-design/<sous-séance>/3-images/`, en 3840 ×
+2160. Un fichier `source/images.html` sert à les refaire (`?v=<nom>`). Les
+schémas ADSR et des zones de fréquences reprennent ceux des pages.
+
+**Projets Kdenlive.** Chaque `4-montage/` contient un projet prêt, généré par
+`FYC/_commun/projets-kdenlive-s4.py` : les images sont posées sur V1 aux temps
+du script, avec un fondu depuis le noir et un fondu vers le noir d'une
+seconde, plus un « Transformer » qui zoome lentement de 100 à 110 %. Un
+**guide** marque le début de chaque ligne du tableau, avec son texte. V2
+(captures) et les pistes audio sont vides : les temps seront à recaler sur la
+voix.
 
 ---
 
@@ -51,7 +58,7 @@ trop courtes pour tout entendre. Images dans
 | Temps | Écran | Voix |
 |---|---|---|
 | 0:00 → 0:25 | `attack-0-titre.png`, puis Strudel : coller le code 1 (le *pluck* sans enveloppe), Play | Voici le *pluck* du morceau de cette séquence. Les notes sont justes, mais chacune démarre et s'arrête d'un coup. *(laisser entendre)* Dans cette séquence, on ne touche plus aux notes : on travaille la **forme** de chaque son. |
-| 0:25 → 0:50 | Capture du schéma ADSR de la page 4.1 | Cette forme s'appelle l'**enveloppe**. Les synthés la découpent en quatre étapes : *attack*, *decay*, *sustain* et *release*, A-D-S-R. Commençons par les deux premières : la montée du son, puis sa redescente. |
+| 0:25 → 0:50 | `attack-1-adsr.png` | Cette forme s'appelle l'**enveloppe**. Les synthés la découpent en quatre étapes : *attack*, *decay*, *sustain* et *release*, A-D-S-R. Commençons par les deux premières : la montée du son, puis sa redescente. |
 | 0:50 → 1:25 | Strudel : coller le code 2 (note longue, sans curseur), Play. Puis taper `slider(` autour de `0.005`, et `, 0.005, 1)` après, `Ctrl + Entrée` | Pour bien comprendre l'*attack*, prenons une seule note. Je règle sa montée avec **`attack`**, en secondes. À 0.005, c'est instantané. *(laisser entendre)* Pour comparer en direct, j'écris `slider` : un curseur dans le code. Trois nombres : la valeur de départ, le minimum, le maximum. Le curseur apparaît. |
 | 1:25 → 1:50 | Monter lentement le curseur : 0.05, 0.2, 0.5, 1. Zoom sur le nombre qui change dans le code | *(laisser entendre)* |
 | 1:50 → 2:05 | Le curseur à 1, la note gonfle | Regardez le code : le nombre a suivi le curseur. Plus il est grand, plus la note gonfle lentement. Un son qui claque est **percussif** ; un son qui monte doucement est **progressif**. |
@@ -127,7 +134,7 @@ puis le *pad*, puis le *sub*, et on finit sur la *bass drum*. Images dans
 
 | Temps | Écran | Voix |
 |---|---|---|
-| 0:00 → 0:20 | `release-0-titre.png`, puis la capture du schéma ADSR, la fin de l'enveloppe en surbrillance | En 4.1, on a réglé la montée et la redescente du son. Il reste ce qui se passe **pendant** la note, et **après** elle. |
+| 0:00 → 0:20 | `release-0-titre.png`, puis `release-1-adsr.png` (la fin de l'enveloppe en trait plein) | En 4.1, on a réglé la montée et la redescente du son. Il reste ce qui se passe **pendant** la note, et **après** elle. |
 | 0:20 → 0:55 | Strudel : coller le code 1 (une note, puis un silence), Play. Monter le curseur de `sustain` de 0 à 1 | Une note, puis un silence. **`sustain`** n'est pas un temps, c'est un **niveau**, de 0 à 1 : le volume tenu jusqu'à la fin de la note. À 0, la note retombe aussitôt. *(laisser entendre en montant le curseur)* |
 | 0:55 → 1:30 | `sustain` à 0.7. Monter le curseur de `release` de 0.05 à 1 | Pour finir, **`release`** : le temps que met le son à s'éteindre **après** la fin de la note. *(laisser entendre)* La note déborde dans le silence, et s'y fond. |
 | 1:30 → 2:10 | Coller le code 2 (le *pad*), Play | Même chose sur le *pad* du morceau : trois accords. Le `@` donne leur durée relative, et `.slow(2)` étale le tout sur deux cycles, soit huit temps : 4 temps, 3 temps, 1 temps. *(laisser entendre)* Avec un *sustain* haut et un *release* long, c'est une **nappe**. |
@@ -192,8 +199,8 @@ la lecture. Images dans `FYC/S4-sound-design/4.3-filtres/3-images/`.
 
 | Temps | Écran | Voix |
 |---|---|---|
-| 0:00 → 0:30 | `filtres-0-titre.png`, puis la capture du schéma « Où joue chaque couche du morceau » | Chaque couche du morceau occupe une zone de fréquences : la *bass drum* et le *sub* dans le grave, le *hi-hat* tout en haut, le *pluck* et le *pad* au milieu. Quand deux couches se recouvrent, elles se masquent. Filtrer, c'est **nettoyer** : retirer à chaque couche ce qui n'est pas son rôle. |
-| 0:30 → 0:50 | `filtres-1-passe.png` | Deux filtres. Le **passe-bas**, `lpf`, pour *low-pass filter* : il laisse passer les graves et coupe les aigus. Le **passe-haut**, `hpf`, fait l'inverse. Le nombre, c'est la **fréquence de coupure**, en hertz. |
+| 0:00 → 0:30 | `filtres-0-titre.png`, puis `filtres-1-zones.png` | Chaque couche du morceau occupe une zone de fréquences : la *bass drum* et le *sub* dans le grave, le *hi-hat* tout en haut, le *pluck* et le *pad* au milieu. Quand deux couches se recouvrent, elles se masquent. Filtrer, c'est **nettoyer** : retirer à chaque couche ce qui n'est pas son rôle. |
+| 0:30 → 0:50 | `filtres-2-passe.png` | Deux filtres. Le **passe-bas**, `lpf`, pour *low-pass filter* : il laisse passer les graves et coupe les aigus. Le **passe-haut**, `hpf`, fait l'inverse. Le nombre, c'est la **fréquence de coupure**, en hertz. |
 | 0:50 → 1:20 | Strudel : coller le code 1 (le *pad* en `sine`), Play. Descendre le curseur de 8000 à 1000 | Premier essai sur le *pad*, en `sine`. Je descends la coupure… *(laisser entendre)* Rien ne change. Une sinusoïde n'a qu'une seule fréquence : il n'y a rien au-dessus à retirer. |
 | 1:20 → 1:55 | Remplacer `sine` par `sawtooth`, `Ctrl + Entrée`. Monter le curseur à 8000, puis le redescendre lentement jusqu'à 150 | On passe le *pad* en *sawtooth*, le synthé le plus riche en aigus. *(laisser entendre en descendant le curseur)* Vers 1000, une nappe chaude. Vers 150, un son sourd et lointain. On part d'un son riche et on en retire une partie : c'est la synthèse soustractive. |
 | 1:55 → 2:25 | Coller le code 2 (passe-haut sur le *pluck*), Play. Monter le curseur de 100 à 3000 | Utilisons notre *pluck* pour découvrir le passe-haut : je monte la coupure. *(laisser entendre)* Le *pluck* s'amincit, jusqu'à sonner comme à travers un téléphone. |
@@ -235,7 +242,7 @@ s("~ hh ~ hh ~ hh ~ hh").bank("RolandTR808")
   .gain(0.33)
 ```
 
-`filtres-1-passe.png` : deux courbes côte à côte, le passe-bas qui descend
+`filtres-2-passe.png` : deux courbes côte à côte, le passe-bas qui descend
 après la coupure, le passe-haut qui monte avant. Sous chaque courbe, la
 fonction (`lpf`, `hpf`) et « laisse passer les graves » / « laisse passer les
 aigus ».
