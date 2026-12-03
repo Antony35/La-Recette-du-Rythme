@@ -7,13 +7,9 @@ durationMinutes: 20
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import { withBase } from "@/lib/url";
-import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import Video from "@/components/Video.astro";
 
-<VideoPlaceholder
-	title="Sculpter sa musique"
-	duration="3 min"
-	format="capture d'écran et voix off : le morceau de la séquence, couche par couche"
-/>
+<Video title="Sculpter sa musique" src="/videos/sculpter-sa-musique.mp4" />
 
 Vous avez réglé chaque outil séparément : l'enveloppe, les filtres, la
 résonance, les effets d'espace. Il reste à les réunir sur le morceau entier,

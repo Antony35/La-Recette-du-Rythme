@@ -6,14 +6,10 @@ durationMinutes: 15
 ---
 
 import CourseTerm from "@/components/CourseTerm.astro";
-import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import Video from "@/components/Video.astro";
 import { withBase } from "@/lib/url";
 
-<VideoPlaceholder
-	title="Le pack de samples"
-	duration="2 min"
-	format="capture d'écran et voix off : parcourir le dépôt GitHub et écouter chaque famille"
-/>
+<Video title="Le pack de samples" src="/videos/decouvrir-le-pack.mp4" />
 
 Jusqu'ici, tous vos sons venaient de Strudel : la batterie de la TR-808, les
 synthés `sine` et `sawtooth`. Dans cette séquence, vous repartez de zéro avec

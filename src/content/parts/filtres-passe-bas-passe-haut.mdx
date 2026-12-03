@@ -8,13 +8,9 @@ durationMinutes: 20
 import CourseTerm from "@/components/CourseTerm.astro";
 import FrequencyZones from "@/components/FrequencyZones.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
-import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import Video from "@/components/Video.astro";
 
-<VideoPlaceholder
-	title="Filtres passe-bas et passe-haut"
-	duration="3 min"
-	format="capture d'écran et voix off : balayer la fréquence de coupure pendant la lecture"
-/>
+<Video title="Filtres passe-bas et passe-haut" src="/videos/filtres-passe-bas-passe-haut.mp4" />
 
 L'enveloppe façonne le volume d'un son dans le temps. Un filtre, lui, agit sur
 ce qu'il contient : il retire une partie des fréquences, du côté grave ou du

@@ -7,14 +7,10 @@ durationMinutes: 25
 
 import CourseTerm from "@/components/CourseTerm.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
-import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import Video from "@/components/Video.astro";
 import { withBase } from "@/lib/url";
 
-<VideoPlaceholder
-	title="Composer sa musique"
-	duration="3 min"
-	format="capture d'écran et voix off : assembler et équilibrer le morceau, en accéléré, puis le curseur du sidechain"
-/>
+<Video title="Composer sa musique" src="/videos/composer-sa-musique.mp4" />
 
 Toutes les couches sont prêtes : grosse caisse, caisse claire, basse,
 charlestons, voix. Il reste à les faire tenir ensemble, et surtout à régler
