@@ -6,13 +6,9 @@ durationMinutes: 20
 ---
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
-import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import Video from "@/components/Video.astro";
 
-<VideoPlaceholder
-	title="Une première fonction utilitaire"
-	duration="2 min"
-	format="capture d’écran et voix off, de deux réglages répétés à un seul appel"
-/>
+<Video title="Une première fonction utilitaire" src="/videos/une-fonction-utilitaire.mp4" />
 
 Les boucles de la S5 se calent avec `.slow()` et `.fit()`. Regroupez
 ces deux réglages dans une fonction et vérifiez que le résultat sonne

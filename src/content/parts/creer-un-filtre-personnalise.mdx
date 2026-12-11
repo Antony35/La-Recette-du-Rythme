@@ -6,13 +6,9 @@ durationMinutes: 20
 ---
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
-import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import Video from "@/components/Video.astro";
 
-<VideoPlaceholder
-	title="Créer un filtre personnalisé"
-	duration="3 min"
-	format="capture d’écran et voix off, avec le même filtre réglé sur deux pistes"
-/>
+<Video title="Créer un filtre personnalisé" src="/videos/creer-un-filtre-personnalise.mp4" />
 
 En S4, vous avez réglé séparément la coupure et la résonance d’un passe-bas.
 Réunissez-les dans une fonction et donnez à chaque boucle son propre réglage.
