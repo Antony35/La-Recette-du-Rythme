@@ -1,5 +1,5 @@
 ---
-title: "Les sliders — piloter un filtre en direct"
+title: "Piloter un filtre en direct — viser une mesure"
 sequence: "live-coding-en-temps-reel"
 order: 1
 durationMinutes: 15
@@ -9,25 +9,31 @@ import StrudelRepl from "@/components/StrudelRepl.vue";
 import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
 import { withBase } from "@/lib/url";
 
-<VideoPlaceholder title="Les sliders" duration="2 min" />
+<VideoPlaceholder title="Piloter un filtre en direct" duration="2 min" />
 
-Pilotez la coupure de la caisse claire pendant que la grosse caisse donne
-le tempo. Retrouvez à l’oreille une position fermée et une position ouverte.
+Ouvrez le filtre de la caisse claire en visant le début de la cinquième
+mesure. La grosse caisse vous donne le tempo pendant le geste.
 
-## Pourquoi choisir des bornes
+## Pourquoi viser une mesure
 
-Une course courte rend les réglages utiles plus faciles à retrouver. Sur
-ce sample, partez de **700 à 6 000 Hz**. En bas de la course, les aigus sont
-atténués. En haut, l’attaque de la caisse claire ressort davantage.
+Une ouverture du filtre peut annoncer le début d’une nouvelle phrase.
+Pour que l’attaque de la caisse claire ressorte dès la mesure 5,
+préparez l’ouverture pendant les quatre mesures précédentes.
 
-## Régler le filtre pendant la lecture
+## Jouer l’ouverture au bon moment
 
-Le <a href={withBase("/cours/sound-design/filtres-passe-bas-passe-haut#un-filtre-a-besoin-dun-son-riche")}>cours sur les filtres (4.3)</a> vous a fait essayer ce curseur sur le pad. Ici, les coups de caisse claire vous aident à entendre l’effet de chaque réglage.
+Vous avez déjà utilisé ce curseur sur le pad dans le
+<a href={withBase("/cours/sound-design/filtres-passe-bas-passe-haut#un-filtre-a-besoin-dun-son-riche")}>cours sur les filtres (4.3)</a>.
+Ici, servez-vous de la grosse caisse pour compter les mesures.
 
-Dans `slider(1800, 700, 6000, 10)`, les nombres indiquent la valeur de
-départ, le minimum, le maximum et le pas, tous en hertz. Le curseur
-fournit cette valeur à `.lpf()`. Bougez-le entre deux coups puis écoutez
-le coup suivant. Gardez le gain et le tempo fixes pour isoler l’effet.
+Dans `.lpf(slider(1800, 700, 6000, 10))`, le curseur donne à
+`.lpf()` la fréquence de coupure en hertz. Il démarre à 1 800 Hz
+et se déplace de 700 à 6 000 Hz par pas de 10 Hz.
+
+Partez de **700 Hz** et montez vers **6 000 Hz**. Chaque coup de caisse
+claire prend la valeur du filtre au moment où il est déclenché. Pour
+entendre le premier coup de la mesure 5 avec le filtre ouvert, atteignez
+6 000 Hz avant le début de cette mesure.
 
 <StrudelRepl
 	client:visible
@@ -37,18 +43,24 @@ le coup suivant. Gardez le gain et le tempo fixes pour isoler l’effet.
 
 ## À vous
 
-> Ouvrez progressivement le filtre sur quatre mesures puis refermez-le
-> sur quatre mesures. Gardez la grosse caisse régulière.
+> 1. Placez le curseur à 700 Hz avant de lancer. Montez doucement sur
+>    les trois premières mesures, puis ouvrez franchement sur la quatrième.
+>    Visez 6 000 Hz au début de la mesure 5 et écoutez son premier coup
+>    de caisse claire.
 >
-> Resserrez ensuite la course autour des deux positions que vous avez
-> choisies. Relancez le bloc à la nouvelle valeur de départ et rejouez
-> le même geste.
+> 2. Arrêtez. Remettez le curseur à 700 Hz et repartez du début.
+>    Attendez une mesure avant de faire le même geste, sur les mesures
+>    2 à 5. Gardez le même tempo et le même gain.
+>
+> 3. Comparez le premier coup de caisse claire de la mesure 5 dans les
+>    deux prises. À quelle mesure entendez-vous le premier coup joué
+>    avec le filtre complètement ouvert dans la seconde prise ?
 
 <details>
-  <summary>Voir un repère de réglage</summary>
+  <summary>Voir les repères d’écoute</summary>
 
-Essayez `.lpf(slider(1600, 900, 3500, 10))` si vous entendez déjà
-une différence nette entre 900 et 3 500 Hz. Gardez la valeur de départ
-entre les deux bornes et vérifiez les deux extrémités à l’oreille.
+Dans la première prise, le filtre est déjà ouvert au premier coup de
+caisse claire de la mesure 5. Dans la seconde, il continue à s’ouvrir
+pendant cette mesure et atteint sa position ouverte pour la mesure 6.
 
 </details>

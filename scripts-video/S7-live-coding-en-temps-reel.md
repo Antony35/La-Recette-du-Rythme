@@ -16,17 +16,18 @@ commande son sidechain. Pour les gestes au curseur, annoncez le geste,
 puis laissez la musique seule pendant la manipulation.
 Terminez chaque vidéo sur la consigne « À vous » de la page.
 
-## 7.1 — Les sliders (environ 2 min)
+## 7.1 — Piloter un filtre en direct (environ 2 min)
 
 [Page et exercice](../src/content/parts/les-sliders.mdx)
 
 | Plan | Écran et montage | Voix off |
 |---|---|---|
-| 1 | Carton titre. Afficher les deux pistes. Encadrer la valeur de départ et les deux bornes dans `slider(1800, 700, 6000, 10)`. | Dans le cours sur les filtres, on a déjà utilisé ce curseur sur le pad. Cette fois, je le règle en direct sur la caisse claire. La coupure commence à mille huit cents hertz. Je peux la descendre à sept cents ou la monter jusqu’à six mille. |
-| 2 | Placer le curseur à 700 Hz. Lancer à la fin de la voix off. | Écoutez d’abord la caisse claire en bas de la course. Je vais ouvrir le filtre. Écoutez comment l’attaque ressort sur les prochains coups. |
-| 3 | Laisser deux mesures à 700 Hz. Ouvrir sur quatre mesures, puis laisser deux mesures à 6 000 Hz. Afficher les deux valeurs aux extrémités. | — |
-| 4 | Annoncer le geste. Revenir ensuite à 700 Hz sur quatre mesures et gardez deux mesures à cette valeur. | Je vais maintenant refermer le filtre pendant quatre mesures. Suivez la grosse caisse pour garder le rythme pendant le geste. |
-| 5 | Arrêter après l’écoute à 700 Hz. Afficher la consigne. | À vous. Ouvrez pendant quatre mesures puis refermez pendant quatre mesures. Choisissez deux positions qui s’entendent bien et resserrez la course entre elles. Rejouez le geste avec les nouvelles bornes. |
+| 1 | Carton titre. Afficher les deux pistes, puis le curseur de la caisse claire et un repère de mesure. | On a déjà utilisé ce curseur sur le pad, dans le cours sur les filtres. Cette fois, je l’ouvre pendant que le morceau tourne. Je veux entendre la caisse claire bien ouverte dès la cinquième mesure. |
+| 2 | Préparer 700 Hz. Annoncer le geste, puis lancer à la fin de la voix off. | Je compte avec la grosse caisse. Je monte doucement pendant trois mesures, puis j’ouvre davantage sur la quatrième. Écoutez le premier coup de caisse claire à la cinquième mesure. |
+| 3 | Prise A. Ouvrir sur les mesures 1 à 4, avec la plus grande course pendant la mesure 4. Atteindre 6 000 Hz avant la mesure 5. Repérer le premier coup de caisse claire de la mesure 5. Laisser jouer jusqu’à la fin de cette mesure, puis arrêter. | — |
+| 4 | Préparer 700 Hz à nouveau. Annoncer la comparaison, puis relancer à la fin de la voix off. | Je rejoue le même mouvement, une mesure plus tard. À la cinquième mesure, le filtre est encore en train de s’ouvrir. Écoutez son premier coup de caisse claire, puis celui de la sixième. |
+| 5 | Prise B. Garder la mesure 1 à 700 Hz. Ouvrir des mesures 2 à 5. Atteindre 6 000 Hz avant la mesure 6. Repérer les premiers coups de caisse claire des mesures 5 et 6, puis arrêter. | — |
+| 6 | Cadrer la consigne « À vous ». | À vous. Jouez les deux ouvertures et comparez la caisse claire au même endroit dans les deux prises. Gardez le tempo et le volume fixes pour entendre ce que change le décalage. |
 
 ## 7.2 — Raccourcis clavier (environ 2 min)
 
@@ -64,9 +65,9 @@ L’accent sur 4 et 8 indique la mesure entière, du premier au dernier temps.
 
 | Plan | Écran et montage | Voix off |
 |---|---|---|
-| 1 | Carton titre, puis frise en quatre blocs. Afficher les départs 1, 5, 9 et 13. | On peut organiser notre boucle comme un petit morceau. L’intro pose la grosse caisse. La montée amène la basse et la caisse claire. Le drop ajoute les charlestons et la voix. La sortie revient à la pulsation seule. |
-| 2 | Montrer les pistes déjà chargées. Taper le bloc `arrange` sous les définitions. Pointer séparément la durée et le motif d’une section. | Chaque ligne d’arrange donne une durée et ce qui joue pendant cette durée. Ici, chaque section fait quatre mesures. Stack permet à plusieurs pistes de jouer ensemble au même moment. |
-| 3 | Annoncer les repères sur la frise, avant de lancer. | Écoutez le break qui annonce le drop. La voix arrive vers la fin de cette section. Gardez l’oreille sur la grosse caisse quand les autres pistes sortent. |
+| 1 | Carton titre. Afficher le petit bloc à deux sections. Pointer le `2` et le motif de chaque ligne. | Avec arrange, je donne la durée de chaque section en mesures et le motif à jouer. Ici, la grosse caisse joue seule pendant deux mesures. La caisse claire entre à la troisième, et les deux pistes jouent ensemble grâce à stack. |
+| 2 | Jouer les quatre mesures du petit bloc, puis arrêter. Remplacer le premier `2` par `4` en direct. Relancer à la fin de la voix et garder le début de la mesure 5. | Je passe à quatre mesures de grosse caisse seule. Comptez à partir du début. La caisse claire entre maintenant en mesure cinq. |
+| 3 | Passer au morceau complet. Montrer les pistes déjà chargées, taper le bloc `arrange` sous les définitions et afficher la frise à quatre sections avec les départs 1, 5, 9 et 13. | Je reprends le même principe pour organiser le morceau en quatre sections. Écoutez le break qui annonce le drop. La voix arrive vers la fin de cette section. Gardez l’oreille sur la grosse caisse quand les autres pistes sortent. |
 | 4 | Lancer depuis le début. Activer les sections de la frise à 0, 7,5, 15 et 22,5 s. Garder le début de la mesure 17, puis arrêter. | — |
 | 5 | Passer la durée de la montée de `4` à `8`, afficher les durées 4, 8, 4 et 4. Cadrer la consigne. | Je double la montée. À vous de prévoir les nouvelles mesures de départ du drop et de la sortie. Écoutez ensuite jusqu’au retour de l’intro, puis placez un seul break juste avant le drop. |
 
@@ -80,11 +81,12 @@ et de la caisse claire. À 13,125 s, début de la mesure du break.
 
 | Plan | Écran et montage | Voix off |
 |---|---|---|
-| 1 | Carton titre. Montrer le curseur du gain et les quatre mesures de la boucle. | Je veux faire entrer les charlestons par paliers. Leur sample démarre une fois toutes les quatre mesures. Je choisis donc le prochain niveau avant le départ de la boucle. |
-| 2 | Montrer le curseur à zéro avant le lancement. | Je vais d’abord laisser quatre mesures de grosse caisse seule. Ensuite, les charlestons vont devenir plus présents à chaque nouveau départ. |
-| 3 | Lancer à zéro. Régler `0.25` avant la mesure 5, `0.50` avant 9 et `0.70` avant 13. Enchaîner la sortie à `0.40`, `0.15` et `0` avant les mesures 17, 21 et 25. Afficher chaque valeur au départ du sample. Garder un peu de kick seul à la fin. | — |
-| 4 | Arrêter. Isoler la ligne du curseur et rappeler les moments où le gain est pris. | Le mouvement est préparé avant la frontière de mesure. Le changement de niveau s’entend au départ du sample suivant. La grosse caisse est restée en place pendant l’entrée et la sortie. |
-| 5 | Cadrer la consigne. | À vous. Rejouez ces paliers, puis choisissez vos propres niveaux. Essayez aussi de mettre le curseur à zéro en pleine boucle et repérez le premier départ silencieux. |
+| 1 | Carton titre. Montrer les deux suites de gains dans le REPL de comparaison. Pointer le `/4`. | Je vais faire entrer les mêmes charlestons de deux façons. Chaque valeur de gain dure quatre mesures, jusqu’au prochain départ de la boucle. Dans les deux essais, les charlestons partent à zéro et atteignent le même niveau. |
+| 2 | Jouer la version directe jusqu’à la fin de la mesure 13, puis arrêter. Afficher les niveaux aux mesures 5, 9 et 13. Laisser finir le dernier sample hors champ. | D’abord, les charlestons entrent à leur plein niveau en mesure cinq. Écoutez le changement d’un coup. |
+| 3 | Remplacer `entreeDirecte` par `entreeParPaliers` dans `.gain()`. Relancer après la voix et garder le même point de sortie. Afficher les paliers aux mêmes mesures. | Je rejoue le passage avec les paliers. Comparez surtout les mesures cinq et neuf. Les charlestons prennent leur place petit à petit et atteignent le même niveau en mesure treize. |
+| 4 | Passer au REPL du curseur préparé à zéro. | Je vais maintenant jouer ces paliers à la main. Je règle le gain juste avant le prochain départ du sample. Je vais aussi faire redescendre les charlestons par étapes. |
+| 5 | Lancer à zéro. Régler `0.25` avant la mesure 5, `0.50` avant 9 et `0.70` avant 13. Enchaîner la sortie à `0.40`, `0.15` et `0` avant les mesures 17, 21 et 25. Afficher chaque valeur au départ du sample. Garder un peu de kick seul à la fin. | — |
+| 6 | Cadrer la consigne. | À vous. Rejouez ces paliers, puis choisissez vos propres niveaux. Essayez aussi de mettre le curseur à zéro en pleine boucle et repérez le premier départ silencieux. |
 
 Pour tenir les repères, régler chaque cible au plus tard pendant
 l’avant-dernier temps précédant le départ. Prévoir **45 secondes**

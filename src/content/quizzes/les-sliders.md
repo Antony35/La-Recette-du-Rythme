@@ -1,31 +1,31 @@
 ---
 part: "les-sliders"
 questions:
-  - question: "Que règle le nombre 700 dans `slider(1800, 700, 6000, 10)` ?"
+  - question: "Que pilote le curseur dans `.lpf(slider(1800, 700, 6000, 10)).gain(0.75)` ?"
     options:
-      - "La borne basse du curseur"
-      - "La valeur de départ"
-      - "La borne haute du curseur"
-      - "Le pas du curseur"
-    answer: 0
-    explanation: >-
-      Le deuxième argument donne le minimum. Le curseur démarre à 1 800 Hz et avance par pas de 10 Hz.
-  - question: "Quel repère écouter après avoir bougé le curseur entre deux coups ?"
-    options:
-      - "Le dernier coup déjà joué"
-      - "Le prochain coup de caisse claire"
-      - "Le prochain changement de tempo"
-      - "Le départ de la grosse caisse uniquement"
+      - "Le gain de la caisse claire"
+      - "La fréquence de coupure du filtre passe-bas"
+      - "Le tempo du morceau"
+      - "Le nombre de coups par mesure"
     answer: 1
     explanation: >-
-      Le prochain événement de caisse claire utilise la nouvelle valeur de coupure.
-  - question: "Quel réglage garder fixe pour comparer deux positions du filtre ?"
+      `slider()` fournit sa valeur à `.lpf()`. Le gain est réglé séparément par `.gain(0.75)`.
+  - question: "Quelle écriture fait démarrer le curseur à 700 Hz avec les mêmes bornes et le même pas ?"
     options:
-      - "La fréquence de coupure"
-      - "La position du curseur"
-      - "Le gain de la caisse claire"
-      - "La borne supérieure à tout prix"
+      - "`slider(700, 700, 6000, 10)`"
+      - "`slider(1800, 700, 700, 10)`"
+      - "`slider(1800, 700, 6000, 700)`"
+      - "`slider(700, 0, 6000, 10)`"
+    answer: 0
+    explanation: >-
+      Le premier argument fixe la valeur de départ. Les trois suivants donnent le minimum, le maximum et le pas.
+  - question: "Quand faut-il atteindre 6 000 Hz pour que le premier coup de caisse claire de la mesure 5 joue avec le filtre ouvert ?"
+    options:
+      - "Juste après ce premier coup"
+      - "À la fin de la mesure 5"
+      - "Avant ce premier coup"
+      - "Au début de la mesure 6"
     answer: 2
     explanation: >-
-      Garder le même gain aide à attribuer la différence entendue au filtre.
+      La caisse claire prend la valeur du filtre au déclenchement du coup. Préparez l’ouverture pendant les quatre mesures précédentes.
 ---

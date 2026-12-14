@@ -19,13 +19,13 @@ questions:
     answer: 3
     explanation: >-
       L’événement lancé en mesure 5 garde son gain. Le prochain événement commence en mesure 9.
-  - question: "Quel repère aide à garder une entrée régulière en jouant les paliers ?"
+  - question: 'Quels gains les charlestons prennent-ils aux mesures 5 et 9 avec `gain("<0 0.25 0.5 0.7>/4")` ?'
     options:
-      - "La pulsation de la grosse caisse"
-      - "La taille de l’éditeur"
-      - "Le nom du fichier du sample"
-      - "La valeur du gain maximal uniquement"
+      - "0,25 puis 0,50"
+      - "0 puis 0,25"
+      - "0,50 puis 0,70"
+      - "0,70 aux deux départs"
     answer: 0
     explanation: >-
-      Le kick donne les temps sur lesquels compter les quatre mesures de chaque boucle.
+      Le `/4` fait durer chaque valeur quatre mesures. Les deux premières entrées audibles prennent la deuxième et la troisième valeur de la suite.
 ---

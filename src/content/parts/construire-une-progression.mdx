@@ -19,11 +19,33 @@ L’intro pose la pulsation. La montée introduit la basse et la caisse
 claire. Le break de la caisse claire prépare le drop, où les charlestons
 et la voix entrent. La sortie revient à la pulsation.
 
-## Assembler quatre sections
+## Enchaîner deux sections avec `arrange()`
 
 `arrange()` lit ses sections dans l’ordre. Chaque paire
 `[durée, motif]` donne une durée en cycles et le motif joué pendant
 cette durée. Dans une section, `stack()` superpose les pistes.
+
+Lancez cet exemple et comptez avec la grosse caisse. Elle joue seule
+pendant deux mesures. La caisse claire entre en **mesure 3** et
+l’intro revient en **mesure 5**.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nconst kick = s(\"bd*4\").gain(0.9)\nconst caisseClaire = s(\"~ sd ~ sd\").gain(0.75)\n\nmorceau: arrange(\n  [2, kick],\n  [2, stack(kick, caisseClaire)]\n)"}
+	label="Deux mesures de kick, deux mesures avec la caisse claire"
+/>
+
+Remplacez `[2, kick]` par `[4, kick]`. Prévoyez l’entrée de la caisse
+claire, puis relancez depuis l’arrêt pour compter à partir de la mesure 1.
+La caisse claire entre en mesure 5. Les deux mesures qui lui sont
+réservées mènent au retour de l’intro en mesure 7.
+
+## Passer à quatre sections
+
+Le morceau complet reprend la même écriture. Les motifs de la basse,
+de la caisse claire, des charlestons et de la voix sont déjà définis
+au-dessus du bloc `arrange()`. Lisez d’abord les lignes de ce bloc
+pour repérer la durée de chaque section et les pistes qu’elle contient.
 
 | Section | Mesures | Repère d’écoute |
 |---|---|---|
@@ -54,8 +76,15 @@ La voix est programmée en fin de phrase. Elle s’entend vers la fin du drop.
   <summary>Voir une conduite de vingt mesures</summary>
 
 Avec les durées `4, 8, 4, 4`, le drop commence en mesure 13, la sortie
-en mesure 17 et l’intro revient en mesure 21. Dans la montée, essayez
-une piste de caisse claire dont le motif utilise `.lastOf(8, x => x.fast(2))`.
-Son unique break tombe alors en mesure 12.
+en mesure 17 et l’intro revient en mesure 21. Pour un seul break dans la
+montée, ajoutez ce motif aux définitions.
+
+```js
+const caisseClaireMontee = s("~ sd ~ sd").lastOf(8, x => x.fast(2)).gain(0.75)
+```
+
+Utilisez `caisseClaireMontee` à la place de `caisseClaire` dans le
+`stack()` de la montée. Son break tombe à la mesure 12. Gardez
+`caisseClaire` dans le drop pour y conserver le break toutes les quatre mesures.
 
 </details>

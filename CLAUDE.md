@@ -884,7 +884,7 @@ déclare **uniquement ce que le projet appelle vraiment**. En ajouter un usage
   Dans les vidéos de la S4, la voix annonce le geste, puis le curseur bouge en silence.
 - **La S4 enseigne `slider()`**, sur décision d'Antony (2026-11-18), alors que
   la scénarisation le réservait à la 7.1 (« Les sliders »). La 7.1 réutilise
-  cette fonction pour piloter un filtre en direct et choisir ses bornes.
+  cette fonction pour caler l’ouverture d’un filtre sur un début de mesure.
 - **La séquence 3 est entièrement en ré mineur** et construit le morceau fil
   rouge (voir plus bas) : *pluck* `note("d4 ~ e4 ~ f4 ~ a4 ~")` en 3.2, réécrit
   en numéros avec `.scale("D4:minor")` en 3.4, pad en 3.5, assemblage en 3.6.

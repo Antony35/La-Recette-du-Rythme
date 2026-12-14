@@ -19,13 +19,13 @@ questions:
     answer: 3
     explanation: >-
       L’intro et la montée occupent les douze premières mesures. Le drop commence sur la treizième.
-  - question: "Quel geste annonce le drop dans le patch proposé ?"
+  - question: "Dans l’exemple à deux sections, quel changement fait entrer la caisse claire en mesure 5 ?"
     options:
-      - "Le break de caisse claire à la fin de la montée"
-      - "Le retour de la grosse caisse seule en sortie"
-      - "La fin de la voix au début de la montée"
-      - "Un changement de tempo au milieu de l’intro"
+      - "Passer de `[2, kick]` à `[4, kick]`"
+      - "Passer de `[2, stack(kick, caisseClaire)]` à `[4, stack(kick, caisseClaire)]`"
+      - "Remplacer `stack(kick, caisseClaire)` par `kick`"
+      - "Inverser l’ordre des deux sections"
     answer: 0
     explanation: >-
-      Le break forme un repère juste avant l’entrée des charlestons et de la voix dans le drop.
+      La première section dure désormais quatre mesures. La caisse claire entre au début de la section suivante, en mesure 5.
 ---

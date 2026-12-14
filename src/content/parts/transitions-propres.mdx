@@ -23,6 +23,31 @@ La valeur du gain est lue au départ de chaque lecture. Si vous bougez
 le curseur au milieu d’une boucle, attendez le départ suivant pour
 évaluer le changement.
 
+## Comparer deux entrées
+
+Dans le bloc, les deux suites donnent un gain à chaque départ de la
+boucle. Le `/4` fait durer chaque valeur quatre mesures. Les deux versions
+partent de zéro et atteignent le même niveau `0.7`.
+
+| Départ de la boucle | Entrée directe | Entrée par paliers |
+|---|---:|---:|
+| Mesure 1 | `0` | `0` |
+| Mesure 5 | `0.7` | `0.25` |
+| Mesure 9 | `0.7` | `0.50` |
+| Mesure 13 | `0.7` | `0.7` |
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nconst entreeDirecte = \"<0 0.7 0.7 0.7>/4\"\nconst entreeParPaliers = \"<0 0.25 0.5 0.7>/4\"\n\nkick: s(\"bd*4\").gain(0.9)\nhats: s(\"hhpercs\").slow(4).fit().gain(entreeDirecte)"}
+	label="Une entrée d’un coup, puis par paliers"
+/>
+
+Écoutez la mesure 13, puis arrêtez. Laissez finir le dernier sample.
+Remplacez `.gain(entreeDirecte)` par `.gain(entreeParPaliers)` et repartez
+depuis l’arrêt. Comparez surtout les mesures 5 et 9. L’entrée directe marque
+la mesure 5, tandis que les paliers font monter la présence des
+charlestons sur plusieurs départs.
+
 ## Faire monter et descendre le niveau par paliers
 
 Gardez la grosse caisse en jeu. Décidez du prochain niveau un peu avant
@@ -46,15 +71,15 @@ la frontière de mesure. Depuis l’arrêt, vous pouvez suivre cette conduite.
 
 ## À vous
 
-> Jouez la montée et la sortie deux fois en gardant la pulsation. La
-> première fois, suivez les paliers proposés. La deuxième, choisissez
-> vos niveaux à l’oreille et gardez les mêmes points de changement.
+> Rejouez au curseur l’entrée par paliers de l’exemple, puis enchaînez
+> la sortie du tableau. Pour une deuxième prise, choisissez vos niveaux
+> à l’oreille en gardant les mêmes points de changement.
 >
 > Testez ensuite un retrait pendant une boucle. Repérez le dernier
 > son que vous entendez et le premier départ devenu silencieux.
 
 <details>
-  <summary>Comparer avec des paliers programmés</summary>
+  <summary>Vérifier la montée et la sortie avec des paliers programmés</summary>
 
 Remplacez la déclaration du curseur par cette suite. Chaque valeur dure
 quatre cycles. Vous pouvez comparer les points de changement avec votre

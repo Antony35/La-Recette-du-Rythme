@@ -122,7 +122,7 @@ Scripts : `S5-studio-personnel.md`.
 
 | Sous-séance | Ce que la vidéo montre | Durée |
 |---|---|---|
-| 7.1 Les sliders | piloter un filtre au slider | 2 min |
+| 7.1 Piloter un filtre en direct | comparer une ouverture calée avec le même geste décalé d’une mesure | 2 min |
 | 7.2 Raccourcis clavier | évaluer le code, retirer puis réintroduire une piste en cours de jeu | 2 min |
 | 7.3 Variations automatiques | une variation tous les quatre cycles | 3 min |
 | 7.4 Construire une progression | intro, montée, drop, sortie | 3 min |
