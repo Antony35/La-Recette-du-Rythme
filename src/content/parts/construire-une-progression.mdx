@@ -1,0 +1,61 @@
+---
+title: "Construire une progression — ordonner quatre sections"
+sequence: "live-coding-en-temps-reel"
+order: 4
+durationMinutes: 25
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+
+<VideoPlaceholder title="Construire une progression" duration="3 min" />
+
+Transformez le morceau en une phrase de seize mesures. La grosse caisse
+donne le même repère dès l’intro et jusqu’à la sortie.
+
+## Pourquoi donner un rôle aux sections
+
+L’intro pose la pulsation. La montée introduit la basse et la caisse
+claire. Le break de la caisse claire prépare le drop, où les charlestons
+et la voix entrent. La sortie revient à la pulsation.
+
+## Assembler quatre sections
+
+`arrange()` lit ses sections dans l’ordre. Chaque paire
+`[durée, motif]` donne une durée en cycles et le motif joué pendant
+cette durée. Dans une section, `stack()` superpose les pistes.
+
+| Section | Mesures | Repère d’écoute |
+|---|---|---|
+| Intro | 1 à 4 | Grosse caisse seule. |
+| Montée | 5 à 8 | Basse filtrée et caisse claire. Break à la mesure 8. |
+| Drop | 9 à 12 | Basse plus ouverte, charlestons et voix. |
+| Sortie | 13 à 16 | Retour à la grosse caisse seule. |
+
+Le kick continue de creuser la basse pendant la montée et le drop.
+La voix est programmée en fin de phrase. Elle s’entend vers la fin du drop.
+À la mesure 17, l’arrangement repart à l’intro.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nconst pulse = s(\"bd*4\").gain(0.9)\nconst kick = pulse.duckorbit(2).duckattack(0.34).duckdepth(0.62)\nconst basse = s(\"bassloop\").slow(2).fit().lpf(1400).orbit(2).gain(0.8)\nconst caisseClaire = s(\"~ sd ~ sd\").lastOf(4, x => x.fast(2)).gain(0.75)\nconst charlestons = s(\"hhpercs\").slow(4).fit().gain(0.7)\nconst voix = s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4).early(0.03).room(0.15).gain(0.7)\n\nmorceau: arrange(\n  [4, pulse],\n  [4, stack(basse.lpf(950), kick, caisseClaire)],\n  [4, stack(basse, kick, caisseClaire, charlestons, voix)],\n  [4, pulse]\n)\n"}
+	label="Seize mesures, de l’intro à la sortie"
+/>
+
+## À vous
+
+> Doublez la durée de la montée. Avant de jouer, notez les nouvelles
+> mesures de départ du drop, de la sortie et du retour de l’intro.
+>
+> Écoutez la fin de la montée. Vérifiez qu’un break précède le drop,
+> puis essayez de ne jouer qu’un break sur toute cette montée allongée.
+
+<details>
+  <summary>Voir une conduite de vingt mesures</summary>
+
+Avec les durées `4, 8, 4, 4`, le drop commence en mesure 13, la sortie
+en mesure 17 et l’intro revient en mesure 21. Dans la montée, essayez
+une piste de caisse claire dont le motif utilise `.lastOf(8, x => x.fast(2))`.
+Son unique break tombe alors en mesure 12.
+
+</details>

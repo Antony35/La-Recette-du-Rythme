@@ -878,14 +878,13 @@ déclare **uniquement ce que le projet appelle vraiment**. En ajouter un usage
 
 ## Écarts connus (état au 2026-11-18)
 
-- **Séquences 1 à 6 rédigées** (1.1 à 1.5, 2.1 à 2.5, 3.1 à 3.6, 4.1 à
-  4.6, 5.1 à 5.6, 6.1 à 6.6), chacune partie avec son quiz. Les deux autres séquences ont titre,
-  objectif, niveau, durée et équipement, **sans corps**. Règle des
-  vidéos de la S4 : la voix annonce le geste, puis le curseur bouge en silence.
+- **Séquences 1 à 7 rédigées** (1.1 à 1.5, 2.1 à 2.5, 3.1 à 3.6, 4.1 à
+  4.6, 5.1 à 5.6, 6.1 à 6.6, 7.1 à 7.6), chaque partie avec son quiz.
+  La S8 a un titre, un objectif, un niveau, une durée et un équipement.
+  Dans les vidéos de la S4, la voix annonce le geste, puis le curseur bouge en silence.
 - **La S4 enseigne `slider()`**, sur décision d'Antony (2026-11-18), alors que
-  la scénarisation le réservait à la 7.1 (« Les sliders »). La 7.1 devra
-  repartir de l'acquis : piloter en direct, choisir ses bornes, plutôt que
-  découvrir la fonction.
+  la scénarisation le réservait à la 7.1 (« Les sliders »). La 7.1 réutilise
+  cette fonction pour piloter un filtre en direct et choisir ses bornes.
 - **La séquence 3 est entièrement en ré mineur** et construit le morceau fil
   rouge (voir plus bas) : *pluck* `note("d4 ~ e4 ~ f4 ~ a4 ~")` en 3.2, réécrit
   en numéros avec `.scale("D4:minor")` en 3.4, pad en 3.5, assemblage en 3.6.

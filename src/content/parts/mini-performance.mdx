@@ -1,0 +1,76 @@
+---
+title: "Mini-performance — jouer trois minutes en direct"
+sequence: "live-coding-en-temps-reel"
+order: 6
+durationMinutes: 25
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import { withBase } from "@/lib/url";
+
+<VideoPlaceholder title="Mini-performance" duration="4 min" />
+
+Jouez trois minutes en reprenant les cinq pistes du
+<a href={withBase("/cours/fonctions-avancees/construire-sa-bibliotheque#réécouter-le-morceau-complet")}>morceau de la 6.6</a>.
+Préparez vos repères, répétez les changements difficiles, puis enchaînez
+la prise.
+
+## Pourquoi préparer une conduite
+
+Une conduite indique **quand agir** et **quoi écouter**. Préparez
+les modifications de code avant le repère visé et appliquez-les au
+changement de section. Gardez la grosse caisse comme repère si un
+geste arrive en retard.
+
+## Une prise de 96 mesures
+
+À 128 BPM en quatre temps, 16 mesures durent 30 secondes. Les temps
+ci-dessous sont comptés depuis le premier coup de grosse caisse.
+Pour les curseurs, préparez la valeur un peu avant le départ voulu
+de la boucle.
+
+| Repère | Mesures | Geste et résultat attendu |
+|---|---|---|
+| 0 min 00 | 1 à 16 | Kick et basse filtrée. Les charlestons sont à zéro. |
+| 0 min 30 | 17 à 32 | Faites entrer les charlestons par paliers. Ouvrez la basse vers 1 400 Hz. |
+| 1 min 00 | 33 à 48 | Activez la caisse claire et écoutez le break de la mesure 48. |
+| 1 min 30 | 49 à 64 | Activez la voix pour le drop. Gardez les charlestons dans le mix autour de `0.70`. |
+| 2 min 00 | 65 à 80 | Retirez la voix et la caisse claire. Ramenez les charlestons vers `0.40`. |
+| 2 min 30 | 81 à 96 | Faites redescendre les charlestons jusqu’à zéro. Refermez la basse, puis arrêtez sur la frontière de la mesure 97. |
+
+Quand vous modifiez un nom de piste, appliquez le changement avec
+**Ctrl + Entrée**. Avant de le faire, gardez dans le code les valeurs
+de curseur que vous souhaitez retrouver après la réévaluation.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nconst coupureBasse = slider(950, 700, 2200, 10)\nconst niveauCharlestons = slider(0, 0, 0.7, 0.01)\n\nbass: s(\"bassloop\").slow(2).fit().lpf(coupureBasse).orbit(2).gain(0.8)\nkick: s(\"bd*4\").duckorbit(2).duckattack(0.34).duckdepth(0.62).gain(0.9)\nhats: s(\"hhpercs\").slow(4).fit().gain(niveauCharlestons)\n_snare: s(\"~ sd ~ sd\").lastOf(4, x => x.fast(2)).gain(0.75)\n_vocal: s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4).early(0.03).room(0.15).gain(0.7)\n"}
+	label="Patch de départ de la performance"
+/>
+
+## À vous
+
+> Répétez d’abord le passage de la montée au drop. Enchaînez ensuite
+> les six blocs depuis le départ, avec un chronomètre ou un comptage
+> par groupes de seize mesures.
+>
+> Après la prise, notez la mesure d’un geste réussi et celle d’un geste
+> à reprendre. Retravaillez ce passage. S’il vous reste du temps,
+> enchaînez une deuxième prise complète.
+
+<details>
+  <summary>Évaluer la prise</summary>
+
+| Critère | Repère à vérifier |
+|---|---|
+| Continuité | La grosse caisse reste votre référence jusqu’à la sortie. |
+| Variations | Le break s’entend avant le drop, puis la voix entre dans la section suivante. |
+| Transitions | Les charlestons entrent et sortent par étapes audibles. |
+| Forme | L’intro, la montée, le drop et la sortie se distinguent à l’écoute. |
+| Durée | La prise se termine après les 96 mesures prévues. |
+
+Si une entrée est en retard, essayez de la caler au prochain départ
+de boucle. Notez le décalage après la prise et répétez le passage.
+
+</details>

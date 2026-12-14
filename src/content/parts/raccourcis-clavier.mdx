@@ -1,0 +1,64 @@
+---
+title: "Raccourcis clavier — modifier une piste pendant la lecture"
+sequence: "live-coding-en-temps-reel"
+order: 2
+durationMinutes: 15
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import { withBase } from "@/lib/url";
+
+<VideoPlaceholder title="Raccourcis clavier" duration="2 min" />
+
+Faites accélérer la caisse claire, mettez-la en retrait, puis faites-la
+revenir. La pulsation vous dira si votre modification est passée au bon
+moment.
+
+## Pourquoi évaluer en cours de jeu
+
+Dans <a href={withBase("/cours/prerequis-et-decouverte/le-repl#modifier-puis-réévaluer--7-min")}>Le REPL (1.3)</a>, vous avez réévalué votre premier rythme avec **Ctrl + Entrée**. Ici, gardez la grosse caisse en jeu pendant que vous préparez la modification.
+
+Le texte dans l’éditeur et le motif en cours de lecture sont deux
+états du morceau. Tant que vous écrivez, le dernier motif évalué continue
+de jouer. Cela vous laisse le temps de préparer la prochaine entrée.
+
+## Changer une piste sans arrêter la pulsation
+
+| Geste dans l’éditeur | Résultat |
+|---|---|
+| **Ctrl + Entrée** | Lance la lecture ou applique le code mis à jour. |
+| Renommer `snare:` en `_snare:` puis évaluer | Retire les prochains événements de la caisse claire. |
+| Remettre `snare:` puis évaluer | Fait revenir la piste à la position courante du motif. |
+| **Ctrl + .** | Arrête la lecture du REPL. |
+
+Un sample déjà déclenché peut finir de sonner. Dans cet exercice,
+le coup de caisse claire est court. Vous pourrez donc entendre la
+différence dès le prochain coup prévu.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\nsnare: s(\"~ sd ~ sd\").gain(0.75)\n"}
+	label="Une pulsation et une piste à modifier"
+/>
+
+## À vous
+
+> Lancez les deux pistes. Ajoutez `.fast(2)` à la caisse claire et
+> attendez une mesure avant d’évaluer. Écoutez à quel moment le débit change.
+>
+> Mettez la caisse claire en retrait pendant quatre mesures, puis
+> réintroduisez-la. Vérifiez à l’oreille que la grosse caisse a tenu
+> la pulsation pendant les deux changements.
+
+<details>
+  <summary>Voir le code de la piste en retrait</summary>
+
+```js
+_snare: s("~ sd ~ sd").fast(2).gain(0.75)
+```
+
+Évaluez après chaque modification du nom. Pour rejouer la piste,
+retirez le tiret bas et évaluez de nouveau.
+
+</details>

@@ -1,0 +1,53 @@
+---
+title: "Variations automatiques — placer un break en fin de phrase"
+sequence: "live-coding-en-temps-reel"
+order: 3
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import { withBase } from "@/lib/url";
+
+<VideoPlaceholder title="Variations automatiques" duration="3 min" />
+
+Préparez un break qui revient à une mesure prévisible pendant que vous
+vous occupez des autres pistes.
+
+## Pourquoi fixer le retour du break
+
+Un repère régulier aide à préparer la suite. Sur une phrase de quatre
+mesures, les trois premières installent le motif. La quatrième signale
+la fin de la phrase.
+
+## Transformer la dernière mesure
+
+Dans <a href={withBase("/cours/studio-personnel/une-voix-et-une-variation#lastof--un-break-toutes-les-huit-mesures")}>Une voix et une variation (5.5)</a>, le break revenait toutes les huit mesures. Raccourcissez le groupe pour entendre le même geste deux fois plus souvent.
+
+`.lastOf(4, x => x.fast(2))` transforme la caisse claire sur le dernier
+cycle de chaque groupe de quatre. À 128 BPM, comptez les groupes au
+rythme de la grosse caisse. Le break tombe aux mesures **4 et 8**.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\nsnare: s(\"~ sd ~ sd\").lastOf(4, x => x.fast(2)).gain(0.75)\n"}
+	label="Un break toutes les quatre mesures"
+/>
+
+## À vous
+
+> Lancez le bloc depuis l’arrêt et comptez huit mesures. Repérez les deux
+> breaks.
+>
+> Préparez ensuite un break toutes les huit mesures. Prévoyez ses deux
+> premières apparitions, puis écoutez jusqu’à la mesure 16. Revenez
+> enfin à quatre et essayez `x.fast(3)` pour changer la densité du break.
+
+<details>
+  <summary>Vérifier les mesures et la transformation</summary>
+
+Avec `.lastOf(8, x => x.fast(2))`, les breaks tombent aux mesures 8
+et 16. Avec `.lastOf(4, x => x.fast(3))`, ils restent aux mesures 4
+et 8, avec une caisse claire plus dense.
+
+</details>

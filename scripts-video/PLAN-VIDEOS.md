@@ -118,10 +118,12 @@ Scripts : `S5-studio-personnel.md`.
 
 ### S7 — Live coding en temps réel
 
+[Scripts des six vidéos](S7-live-coding-en-temps-reel.md)
+
 | Sous-séance | Ce que la vidéo montre | Durée |
 |---|---|---|
 | 7.1 Les sliders | piloter un filtre au slider | 2 min |
-| 7.2 Raccourcis clavier | évaluer, mettre en pause, relancer sans couper | 2 min |
+| 7.2 Raccourcis clavier | évaluer le code, retirer puis réintroduire une piste en cours de jeu | 2 min |
 | 7.3 Variations automatiques | une variation tous les quatre cycles | 3 min |
 | 7.4 Construire une progression | intro, montée, drop, sortie | 3 min |
 | 7.5 Transitions propres | entrer et sortir une couche sans rupture | 3 min |

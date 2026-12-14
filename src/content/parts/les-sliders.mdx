@@ -1,0 +1,54 @@
+---
+title: "Les sliders — piloter un filtre en direct"
+sequence: "live-coding-en-temps-reel"
+order: 1
+durationMinutes: 15
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import { withBase } from "@/lib/url";
+
+<VideoPlaceholder title="Les sliders" duration="2 min" />
+
+Pilotez la coupure de la caisse claire pendant que la grosse caisse donne
+le tempo. Retrouvez à l’oreille une position fermée et une position ouverte.
+
+## Pourquoi choisir des bornes
+
+Une course courte rend les réglages utiles plus faciles à retrouver. Sur
+ce sample, partez de **700 à 6 000 Hz**. En bas de la course, les aigus sont
+atténués. En haut, l’attaque de la caisse claire ressort davantage.
+
+## Régler le filtre pendant la lecture
+
+Le <a href={withBase("/cours/sound-design/filtres-passe-bas-passe-haut#un-filtre-a-besoin-dun-son-riche")}>cours sur les filtres (4.3)</a> vous a fait essayer ce curseur sur le pad. Ici, les coups de caisse claire vous aident à entendre l’effet de chaque réglage.
+
+Dans `slider(1800, 700, 6000, 10)`, les nombres indiquent la valeur de
+départ, le minimum, le maximum et le pas, tous en hertz. Le curseur
+fournit cette valeur à `.lpf()`. Bougez-le entre deux coups puis écoutez
+le coup suivant. Gardez le gain et le tempo fixes pour isoler l’effet.
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nkick: s(\"bd*4\").gain(0.9)\nsnare: s(\"~ sd ~ sd\")\n  .lpf(slider(1800, 700, 6000, 10))\n  .gain(0.75)\n"}
+	label="Un passe-bas sur la caisse claire"
+/>
+
+## À vous
+
+> Ouvrez progressivement le filtre sur quatre mesures puis refermez-le
+> sur quatre mesures. Gardez la grosse caisse régulière.
+>
+> Resserrez ensuite la course autour des deux positions que vous avez
+> choisies. Relancez le bloc à la nouvelle valeur de départ et rejouez
+> le même geste.
+
+<details>
+  <summary>Voir un repère de réglage</summary>
+
+Essayez `.lpf(slider(1600, 900, 3500, 10))` si vous entendez déjà
+une différence nette entre 900 et 3 500 Hz. Gardez la valeur de départ
+entre les deux bornes et vérifiez les deux extrémités à l’oreille.
+
+</details>

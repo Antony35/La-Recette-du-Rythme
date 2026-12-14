@@ -1,0 +1,67 @@
+---
+title: "Transitions propres — faire entrer et sortir une couche"
+sequence: "live-coding-en-temps-reel"
+order: 5
+durationMinutes: 20
+---
+
+import StrudelRepl from "@/components/StrudelRepl.vue";
+import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
+import { withBase } from "@/lib/url";
+
+<VideoPlaceholder title="Transitions propres" duration="3 min" />
+
+Faites entrer progressivement les charlestons sur une pulsation stable.
+Vous préparerez les changements avant le prochain départ du sample.
+
+## Pourquoi attendre la prochaine boucle
+
+En <a href={withBase("/cours/fonctions-avancees/creer-un-effet-personnel#pourquoi-écouter-sur-huit-mesures")}>6.5</a>, chaque nouveau départ de la boucle prenait sa coupure de filtre. Ici, le même repère sert à changer le gain.
+
+Cette piste déclenche un sample entier toutes les **quatre mesures**.
+La valeur du gain est lue au départ de chaque lecture. Si vous bougez
+le curseur au milieu d’une boucle, attendez le départ suivant pour
+évaluer le changement.
+
+## Faire monter et descendre le niveau par paliers
+
+Gardez la grosse caisse en jeu. Décidez du prochain niveau un peu avant
+la frontière de mesure. Depuis l’arrêt, vous pouvez suivre cette conduite.
+
+| Départ de la boucle | Gain visé |
+|---|---|
+| Mesure 1 | `0` |
+| Mesure 5 | `0.25` |
+| Mesure 9 | `0.50` |
+| Mesure 13 | `0.70` |
+| Mesure 17 | `0.40` |
+| Mesure 21 | `0.15` |
+| Mesure 25 | `0` |
+
+<StrudelRepl
+	client:visible
+	code={"samples({\n  bd: 'drums/bd.wav',\n  hhpercs: 'loops/hh_percs_loop.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nconst niveauCharlestons = slider(0, 0, 0.7, 0.01)\n\nkick: s(\"bd*4\").gain(0.9)\nhats: s(\"hhpercs\").slow(4).fit().gain(niveauCharlestons)\n"}
+	label="Faire entrer et sortir la boucle de charlestons"
+/>
+
+## À vous
+
+> Jouez la montée et la sortie deux fois en gardant la pulsation. La
+> première fois, suivez les paliers proposés. La deuxième, choisissez
+> vos niveaux à l’oreille et gardez les mêmes points de changement.
+>
+> Testez ensuite un retrait pendant une boucle. Repérez le dernier
+> son que vous entendez et le premier départ devenu silencieux.
+
+<details>
+  <summary>Comparer avec des paliers programmés</summary>
+
+Remplacez la déclaration du curseur par cette suite. Chaque valeur dure
+quatre cycles. Vous pouvez comparer les points de changement avec votre
+jeu au curseur.
+
+```js
+const niveauCharlestons = "<0 0.25 0.5 0.7 0.4 0.15 0 0>/4"
+```
+
+</details>
