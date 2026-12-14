@@ -111,7 +111,7 @@ Scripts : `S5-studio-personnel.md`.
 |---|---|---|
 | 6.1 Rappel JavaScript | une fonction, ses paramètres, sa valeur de retour | 2 min |
 | 6.2 Une fonction utilitaire | une suite de réglages en un seul appel | 2 min |
-| **6.3 Importer sa fonction dans Strudel** | **sujet complexe** : du JavaScript pur à un effet appelé sur un motif qui joue (**à discuter avec Théo** : une vidéo de 8 min ou deux plus courtes, comme l'ADSR) | 8 min |
+| 6.3 Enregistrer une méthode dans Strudel | passer d’un appel direct à une méthode chaînée avec `register()` | 3 min |
 | 6.4 Un filtre personnalisé | un filtre paramétrable sur deux pistes | 3 min |
 | 6.5 Un effet ou un outil personnel | un geste musical automatisé | 3 min |
 | 6.6 Sa petite bibliothèque | regrouper et commenter trois fonctions | 2 min |

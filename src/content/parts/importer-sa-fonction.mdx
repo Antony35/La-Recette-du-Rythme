@@ -1,5 +1,5 @@
 ---
-title: "Importer sa fonction dans Strudel — l’appeler sur un motif"
+title: "Enregistrer une méthode dans Strudel — l’appeler sur un motif"
 sequence: "fonctions-avancees"
 order: 3
 durationMinutes: 20
@@ -7,8 +7,9 @@ durationMinutes: 20
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
-<Video title="Importer sa fonction dans Strudel" src="/videos/importer-sa-fonction.mp4" />
+<Video title="Enregistrer une méthode dans Strudel" src="/videos/importer-sa-fonction.mp4" />
 
 Réutilisez la fonction de la 6.2 dans un REPL Strudel. Vous allez
 l’enregistrer pour pouvoir l’appeler dans une chaîne de méthodes, comme
@@ -52,11 +53,6 @@ qui se trouve à gauche du point.
 >    deux appels, en gardant la définition `reglerBoucle()`. Si vous
 >    oubliez l’enregistrement dans un nouvel onglet Strudel, que
 >    manque-t-il pour que `.calageS6(4)` fonctionne ?
-> 3. Dans un REPL vide, collez le morceau de la S5, la définition de
->    `reglerBoucle()` et l’enregistrement sous ce nouveau nom. Passez
->    les deux boucles à `.calageS6()`. Vérifiez que le kick continue
->    de creuser la basse et que le break de la caisse claire est toujours
->    à la huitième mesure.
 
 <details>
   <summary>Voir le corrigé</summary>
@@ -64,12 +60,27 @@ qui se trouve à gauche du point.
 ```js
 register('calageS6', reglerBoucle)
 
-bass: s("bassloop").calageS6(2).orbit(2).gain(0.8)
+bass: s("bassloop").calageS6(2).gain(0.8)
 hats: s("hhpercs").calageS6(4).gain(0.7)
 ```
 
 La définition se trouve au-dessus de `register()`, et le **nom
-enregistré** correspond à celui utilisé sur les deux pistes. Dans
-le morceau, conservez les réglages du sidechain sur le kick.
+enregistré** correspond à celui utilisé sur les deux pistes.
+
+</details>
+
+<details>
+  <summary>Défi facultatif — réutiliser la méthode dans le morceau complet</summary>
+
+Dans un REPL vide, collez le
+<a href={withBase("/cours/studio-personnel/composer-sa-musique#le-morceau-de-la-séquence")}>morceau de la S5</a>.
+Ajoutez la définition de `reglerBoucle()` et l’appel à `register()`
+avant les pistes. Remplacez le calage des deux boucles par
+`.calageS6()`, avec deux cycles pour la basse et quatre pour les
+charlestons.
+
+Gardez le sidechain sur le kick et `.orbit(2)` sur la basse.
+À l’écoute, vérifiez que le kick continue de creuser la basse
+et que le break de caisse claire tombe à la huitième mesure.
 
 </details>

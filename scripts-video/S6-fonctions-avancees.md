@@ -64,7 +64,7 @@ function reglerBoucle(cycles, motif) {
 bass: reglerBoucle(2, s("bassloop")).gain(0.8)
 ```
 
-## Vidéo 6.3 — Importer sa fonction dans Strudel (environ 5 min, 8 min maximum)
+## Vidéo 6.3 — Enregistrer une méthode dans Strudel (environ 3 min)
 
 [REPL et exercice de la 6.3](../src/content/parts/importer-sa-fonction.mdx)
 
@@ -79,7 +79,7 @@ bass: reglerBoucle(2, s("bassloop")).gain(0.8)
 | 7 | Comparer les deux écritures à l’écran, en gardant la valeur du gain visible. Puis relancer huit mesures à partir du même départ. | Comparez les deux lignes. Dans la première, je passe la basse entre les parenthèses. Dans la seconde, elle est à gauche du point. Les deux écritures envoient les mêmes valeurs à régler boucle. Le volume est resté au même niveau. Écoutez si vous retrouvez les mêmes départs qu’au début. |
 | 8 | Laisser jouer sans voix, puis arrêter. Afficher la définition, l’enregistrement et l’appel à la suite. | — |
 | 9 | Encadrer `.boucleCalee(2)` et `.gain(0.8)` en séquence. | Je peux enchaîner avec gain parce que boucle calée me rend un motif. Si j’ouvre un autre REPL pour reprendre cette piste, je remets aussi la définition et son enregistrement au-dessus des pistes. C’est cette ligne register qui donne au REPL le nom à reconnaître après le point. |
-| 10 | Cadrer la consigne « À vous ». | À vous. Passez les charlestons à la nouvelle écriture, puis écoutez de nouveau les deux boucles. Ensuite, choisissez un autre nom pour la méthode et retrouvez tous les endroits où ce nom doit changer. Quand les deux pistes fonctionnent, reprenez le morceau complet de la séquence cinq et vérifiez que le kick et le break sont toujours en place. |
+| 10 | Cadrer les deux étapes de la consigne « À vous ». | À vous. Passez les charlestons à la nouvelle écriture, puis écoutez de nouveau les deux boucles. Ensuite, choisissez un autre nom pour la méthode et retrouvez tous les endroits où ce nom doit changer. |
 
 Reprendre le REPL de la page avec ses samples et son tempo. Au départ, garder les deux appels directs et la définition, puis taper `register()` et refaire seulement la ligne de basse.
 
