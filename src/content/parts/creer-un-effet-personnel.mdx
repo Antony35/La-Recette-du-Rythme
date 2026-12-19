@@ -7,11 +7,12 @@ durationMinutes: 20
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Créer un effet ou un outil personnel" src="/videos/creer-un-effet-personnel.mp4" />
 
 Faites varier le timbre des charlestons au fil du morceau. Vous allez
-écrire une fonction qui alterne deux coupures et réutilise le filtre de la 6.4.
+écrire une fonction qui alterne deux coupures et réutilise le filtre de la <a href={withBase("/cours/fonctions-avancees/creer-un-filtre-personnalise")}>6.4</a>.
 
 ## Pourquoi écouter sur huit mesures
 

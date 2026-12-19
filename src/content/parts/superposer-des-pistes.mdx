@@ -8,6 +8,7 @@ durationMinutes: 20
 import PatternStrip from "@/components/PatternStrip.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Superposer des pistes" src="/videos/superposer-des-pistes.mp4" />
 
@@ -145,7 +146,7 @@ squelette :
 
 - la caisse claire laisse sa place au **clap**, `cp`, un claquement de mains de
   boîte à rythmes, sur les mêmes temps 2 et 4 ;
-- le charleston joue **entre les temps**, comme en partie 2.2 : il alterne
+- le charleston joue **entre les temps**, comme en partie <a href={withBase("/cours/rythme/mini-notation")}>2.2</a> : il alterne
   avec la grosse caisse au lieu de tomber avec elle.
 
 Voici ce qu'elle doit faire entendre, sur huit cases (deux par temps) :

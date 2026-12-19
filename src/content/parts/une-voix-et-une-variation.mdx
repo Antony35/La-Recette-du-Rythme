@@ -7,6 +7,7 @@ durationMinutes: 20
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Une voix et une variation" src="/videos/une-voix-et-une-variation.mp4" />
 
@@ -63,7 +64,7 @@ la grille, il paraît en retard.
 l'accent du cri tombe au bon endroit. `.late()` fait l'inverse.
 
 Le cri reçoit aussi un peu de reverb, `.room(0.15)`, pour le placer
-légèrement en retrait, comme en 4.5.
+légèrement en retrait, comme en <a href={withBase("/cours/sound-design/reverb-et-delay")}>4.5</a>.
 
 ## `.lastOf()` : un break toutes les huit mesures
 

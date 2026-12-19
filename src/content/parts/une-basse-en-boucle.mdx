@@ -7,6 +7,7 @@ durationMinutes: 20
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Une basse en boucle" src="/videos/une-basse-en-boucle.mp4" />
 
@@ -35,12 +36,12 @@ tombe la grosse caisse. Les deux sons graves se laissent la place, et la
 grosse caisse reste nette.
 
 Avec `bass_loop.wav`, la version brute, ils sonneraient en même temps et le
-grave deviendrait flou. La 5.6 explique cet effet, le *sidechain*, et vous
+grave deviendrait flou. La <a href={withBase("/cours/studio-personnel/composer-sa-musique")}>5.6</a> explique cet effet, le *sidechain*, et vous
 apprend à le fabriquer vous-même.
 
 ## Deux mesures, donc `.slow(2)`
 
-La boucle de basse dure deux mesures à 128 BPM. Même raisonnement qu'en 5.3 :
+La boucle de basse dure deux mesures à 128 BPM. Même raisonnement qu'en <a href={withBase("/cours/studio-personnel/une-nouvelle-rythmique")}>5.3</a> :
 `.slow(2)` la déclenche une fois tous les deux cycles.
 
 <StrudelRepl

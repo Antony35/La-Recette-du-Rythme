@@ -9,6 +9,7 @@ import AdsrEnvelope from "@/components/AdsrEnvelope.astro";
 import CourseTerm from "@/components/CourseTerm.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Attack et decay" src="/videos/enveloppe-attack-decay.mp4" />
 
@@ -30,7 +31,7 @@ l'oreille entend pourtant deux instruments différents.
 
 Cette forme du volume dans le temps s'appelle l'<CourseTerm term="enveloppe" />.
 Les synthés la décrivent en quatre étapes, **ADSR** : *attack*, *decay*,
-*sustain*, *release*. Cette partie traite les deux premières, la 4.2 les deux
+*sustain*, *release*. Cette partie traite les deux premières, la <a href={withBase("/cours/sound-design/enveloppe-sustain-release")}>4.2</a> les deux
 dernières.
 
 <figure>
@@ -88,7 +89,7 @@ Pour bien entendre l'attaque, le bloc ci-dessous joue **une seule note longue**
 par cycle, presque deux secondes. Le `triangle` y remplace le `sawtooth` : plus
 doux, il laisse entendre la forme du son plutôt que son grain.
 `.sustain(1)` garde la note au maximum une fois montée, pour qu'on n'entende
-que la montée ; le `sustain` est le sujet de la 4.2.
+que la montée ; le `sustain` est le sujet de la <a href={withBase("/cours/sound-design/enveloppe-sustain-release")}>4.2</a>.
 
 <StrudelRepl
 	client:visible
@@ -135,7 +136,7 @@ Voici le pluck du morceau de la séquence 4 :
 note("g#4 ~ ~ c5 ~ ~ a4 ~").fast(2)
 ```
 
-Les notes sont écrites en lettres, comme en 3.2 : sol dièse, do, la. Le motif
+Les notes sont écrites en lettres, comme en <a href={withBase("/cours/harmonie-de-base/jouer-des-hauteurs")}>3.2</a> : sol dièse, do, la. Le motif
 tient en huit cases, et **`.fast(2)`** le joue **deux fois plus vite**, donc
 deux fois par cycle. Le cycle compte ainsi seize cases, et les notes tombent
 sur la 1<sup>re</sup>, la 4<sup>e</sup> et la 7<sup>e</sup> de chaque
@@ -230,7 +231,7 @@ choc, pas plus.
 un « tic » sec. En montant, la note s'arrête de plus en plus tôt dans sa
 chute, donc de plus en plus fort. Vers `0.5`, elle s'arrête presque à pleine
 puissance, et le curseur ne change presque plus rien. Ce qui se passe *après*
-la fin de la note, c'est le rôle du `release`, en 4.2.
+la fin de la note, c'est le rôle du `release`, en <a href={withBase("/cours/sound-design/enveloppe-sustain-release")}>4.2</a>.
 
 **Étape 4.** Pour le morceau de la séquence, nous avons retenu :
 
@@ -240,7 +241,7 @@ la fin de la note, c'est le rôle du `release`, en 4.2.
 
 Une attaque instantanée pour que le pluck claque, et une chute plus de deux
 fois plus longue que la note : elle s'arrête à environ 60 % de son volume, ce
-qui donne du corps au pluck. Le `release` de la 4.2 éteindra ce reste en
+qui donne du corps au pluck. Le `release` de la <a href={withBase("/cours/sound-design/enveloppe-sustain-release")}>4.2</a> éteindra ce reste en
 douceur.
 
 </details>

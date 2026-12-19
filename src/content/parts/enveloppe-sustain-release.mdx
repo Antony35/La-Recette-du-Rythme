@@ -9,6 +9,7 @@ import AdsrEnvelope from "@/components/AdsrEnvelope.astro";
 import CourseTerm from "@/components/CourseTerm.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Sustain et release" src="/videos/enveloppe-sustain-release.mp4" />
 
@@ -51,7 +52,7 @@ note("[g#3,c4,d#4]@4 [c4,e4,g4]@3 [a3,c4,e4]@1").slow(2)
 ```
 
 Chaque accord s'écrit entre crochets, ses notes séparées par des virgules,
-comme en 3.5. Le **`@`** qui suit donne sa **durée relative** : `@4` dure
+comme en <a href={withBase("/cours/harmonie-de-base/ajouter-un-pad")}>3.5</a>. Le **`@`** qui suit donne sa **durée relative** : `@4` dure
 quatre fois plus longtemps que `@1`.
 
 **`.slow(2)`** joue l'ensemble deux fois plus lentement, donc sur deux cycles,
@@ -114,7 +115,7 @@ Son enveloppe se lit étape par étape :
 4. **`release(0.1)`** : puis elle s'éteint vite, pour ne pas déborder sur la
    note suivante.
 
-Le rythme est celui du pluck, vu en 4.1 : `.fast(2)` joue le motif deux fois
+Le rythme est celui du pluck, vu en <a href={withBase("/cours/sound-design/enveloppe-attack-decay")}>4.1</a> : `.fast(2)` joue le motif deux fois
 par cycle, et les notes tombent sur la 1<sup>re</sup>, la 4<sup>e</sup> et la
 7<sup>e</sup> des huit cases, en 3 + 3 + 2.
 

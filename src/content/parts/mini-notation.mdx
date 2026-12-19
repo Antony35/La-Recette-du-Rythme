@@ -8,6 +8,7 @@ durationMinutes: 20
 import PatternStrip from "@/components/PatternStrip.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Mini-notation" src="/videos/mini-notation.mp4" />
 
@@ -30,7 +31,7 @@ gâteau. C'est le point à garder en tête, parce que tout le reste en découle.
 
 ## L'espace : les uns après les autres
 
-Vous l'avez déjà utilisé en 2.1. Chaque espace ajoute un événement, et tous se
+Vous l'avez déjà utilisé en <a href={withBase("/cours/rythme/premiers-sons")}>2.1</a>. Chaque espace ajoute un événement, et tous se
 partagent le cycle équitablement.
 
 <PatternStrip code={'s("bd hh sd hh")'} steps={["bd", "hh", "sd", "hh"]}>
@@ -98,7 +99,7 @@ coupé en deux : un `~` sur la première moitié, et le charleston tombe
 	<p class="mt-5 max-w-xl text-sm leading-relaxed text-muted">
 		Seul, on l'entend comme un simple
 		<code class="rounded-md bg-ground px-1 py-0.5 font-mono text-xs">hh*4</code> :
-		rien n'indique encore où sont les temps. La différence s'entendra en partie 2.4, quand une grosse caisse jouera
+		rien n'indique encore où sont les temps. La différence s'entendra en partie <a href={withBase("/cours/rythme/superposer-des-pistes")}>2.4</a>, quand une grosse caisse jouera
 		sur chaque temps : les deux sons alterneront au lieu de tomber ensemble.
 		C'est le charleston de la techno.
 	</p>

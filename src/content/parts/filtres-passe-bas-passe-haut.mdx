@@ -9,6 +9,7 @@ import CourseTerm from "@/components/CourseTerm.astro";
 import FrequencyZones from "@/components/FrequencyZones.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Filtres passe-bas et passe-haut" src="/videos/filtres-passe-bas-passe-haut.mp4" />
 
@@ -30,7 +31,7 @@ Quand deux couches occupent la même zone, elles se masquent. Filtrer, c'est
 <figure>
 	<FrequencyZones />
 	<figcaption>
-		Où joue chaque couche du morceau, avec les réglages de la 4.6 : la zone
+		Où joue chaque couche du morceau, avec les réglages de la <a href={withBase("/cours/sound-design/sculpter-sa-musique")}>4.6</a> : la zone
 		où chaque couche garde l'essentiel de son volume. La fréquence se compte en hertz (Hz) : plus le nombre est
 		petit, plus le son est grave. Le sub se loge dans la zone de la grosse
 		caisse, et le pad recouvre en grande partie le pluck : c'est là que
@@ -67,7 +68,7 @@ Le pad du morceau joue en `sine`. Or une sinusoïde ne contient **qu'une
 seule fréquence**, celle de la note. Il n'y a rien au-dessus à retirer : un
 passe-bas réglé à 8 000 ou à 1 000 Hz laisse le pad exactement pareil.
 
-On passe donc le pad en **`sawtooth`**. En 3.3, c'était le synthé le plus
+On passe donc le pad en **`sawtooth`**. En <a href={withBase("/cours/harmonie-de-base/synthes-natifs")}>3.3</a>, c'était le synthé le plus
 brillant : sa forme d'onde contient la note, plus une longue série de
 fréquences aiguës. Le passe-bas a de quoi travailler. Partir d'un son riche
 et en retirer une partie, c'est la **synthèse soustractive**, le principe des
@@ -86,7 +87,7 @@ synthés analogiques.
 	</p>
 </StrudelRepl>
 
-Les notes n'ont pas changé, l'enveloppe de la 4.2 non plus : seul le synthé
+Les notes n'ont pas changé, l'enveloppe de la <a href={withBase("/cours/sound-design/enveloppe-sustain-release")}>4.2</a> non plus : seul le synthé
 change, puis le filtre en retire l'excès d'aigus.
 
 ## Le passe-haut

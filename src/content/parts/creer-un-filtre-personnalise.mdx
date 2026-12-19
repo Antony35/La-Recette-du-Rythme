@@ -7,6 +7,7 @@ durationMinutes: 20
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Créer un filtre personnalisé" src="/videos/creer-un-filtre-personnalise.mp4" />
 
@@ -70,7 +71,7 @@ bass: filtrePerso(40, 1400, 1, s("bassloop").slow(2).fit()).gain(0.8)
 hats: filtrePerso(300, 6000, 1, s("hhpercs").slow(4).fit()).gain(0.7)
 ```
 
-Le morceau de référence de la 6.6 utilise la première version du filtre.
+Le morceau de référence de la <a href={withBase("/cours/fonctions-avancees/construire-sa-bibliotheque")}>6.6</a> utilise la première version du filtre.
 Gardez votre variante à deux filtres pour la reprendre dans un autre patch.
 
 </details>
