@@ -1,7 +1,7 @@
 ---
 title: "Transitions propres — faire entrer et sortir une couche"
 sequence: "live-coding-en-temps-reel"
-order: 5
+order: 4
 durationMinutes: 20
 ---
 
@@ -26,8 +26,21 @@ le curseur au milieu d’une boucle, attendez le départ suivant pour
 ## Comparer deux entrées
 
 Dans le bloc, les deux suites donnent un gain à chaque départ de la
-boucle. Le `/4` fait durer chaque valeur quatre mesures. Les deux versions
-partent de zéro et atteignent le même niveau `0.7`.
+boucle.
+
+Les chevrons `< >` de la
+<a href={withBase("/cours/harmonie-de-base/synthes-natifs")}>3.3</a>
+prennent une valeur par cycle. Seuls, ces quatre niveaux défileraient en
+quatre mesures : le gain changerait donc au milieu d'une lecture du
+sample. Le **`/`** les ralentit, et `/4` fait durer chaque valeur quatre
+mesures.
+
+C'est le même geste qu'en
+<a href={withBase("/cours/fonctions-avancees/creer-un-effet-personnel")}>6.5</a>,
+où vous écriviez `slowcat(ouvert, ferme).slow(cycles)` : le `/` est la
+version mini-notation de ce `.slow()`.
+
+Les deux versions partent de zéro et atteignent le même niveau `0.7`.
 
 | Départ de la boucle | Entrée directe | Entrée par paliers |
 |---|---:|---:|
