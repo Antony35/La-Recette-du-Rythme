@@ -8,6 +8,7 @@ durationMinutes: 25
 import CourseTerm from "@/components/CourseTerm.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Assembler les trois couches" src="/videos/assembler-les-couches.mp4" />
 
@@ -31,7 +32,7 @@ pad doit rester en fond.
 ## Le morceau, couche par couche
 
 Les trois couches tiennent dans un seul `stack()`. La batterie y garde son
-propre `stack()` et son `.bank()`, comme en 3.5. Des commentaires `//`
+propre `stack()` et son `.bank()`, comme en <a href={withBase("/cours/harmonie-de-base/ajouter-un-pad")}>3.5</a>. Des commentaires `//`
 séparent les familles : Strudel les ignore, mais ils rendent le code lisible
 d'un coup d'œil.
 

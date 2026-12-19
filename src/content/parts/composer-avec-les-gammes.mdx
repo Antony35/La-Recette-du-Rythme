@@ -8,6 +8,7 @@ durationMinutes: 20
 import CourseTerm from "@/components/CourseTerm.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Composer avec les gammes" src="/videos/composer-avec-les-gammes.mp4" />
 
@@ -49,7 +50,7 @@ Les numéros se lisent comme des marches :
 - **Les numéros négatifs descendent** sous la note de départ : `-1` joue le
   do juste en dessous.
 
-Le si bémol de la 3.2 est là, au numéro 5 : avec une gamme, plus besoin de
+Le si bémol de la <a href={withBase("/cours/harmonie-de-base/jouer-des-hauteurs")}>3.2</a> est là, au numéro 5 : avec une gamme, plus besoin de
 savoir l'écrire. Strudel joue la gamme dans l'octave 3. Pour une mélodie plus
 aiguë, ajoutez l'octave au nom : `"D4:minor"`.
 
@@ -67,7 +68,7 @@ aiguë, ajoutez l'octave au nom : `"D4:minor"`.
 
 ## Le pluck en numéros
 
-Le pluck de la 3.2, `d4 ~ e4 ~ f4 ~ a4 ~`, se lit dans la gamme : ré, mi, fa,
+Le pluck de la <a href={withBase("/cours/harmonie-de-base/jouer-des-hauteurs")}>3.2</a>, `d4 ~ e4 ~ f4 ~ a4 ~`, se lit dans la gamme : ré, mi, fa,
 la, c'est-à-dire les marches **0, 1, 2 et 4**.
 
 <StrudelRepl
@@ -137,7 +138,7 @@ fait entendre d'autres gammes à essayer.
 
 Le pluck du morceau dure **deux cycles**. Sa première moitié ne change jamais ;
 sa seconde moitié alterne entre deux fins. Les crochets de la séquence 2
-découpent le cycle, les chevrons de la 3.3 font alterner :
+découpent le cycle, les chevrons de la <a href={withBase("/cours/harmonie-de-base/synthes-natifs")}>3.3</a> font alterner :
 
 <StrudelRepl
 	client:visible
@@ -146,7 +147,7 @@ découpent le cycle, les chevrons de la 3.3 font alterner :
 />
 
 - `[0 ~ 1 ~ 2 ~ 4 ~]` occupe la **première moitié** du cycle : les quatre
-  notes du pluck, deux fois plus serrées qu'en 3.2.
+  notes du pluck, deux fois plus serrées qu'en <a href={withBase("/cours/harmonie-de-base/jouer-des-hauteurs")}>3.2</a>.
 - `< … >` occupe la **seconde moitié**, et change à chaque cycle : d'abord la
   même phrase, puis une variante qui monte sur `5`, le si bémol.
 
@@ -168,7 +169,7 @@ durer une mélodie sur plusieurs cycles sans la réécrire en entier.
 >    c'est l'ensemble des notes disponibles : certains numéros tombent plus haut.
 > 5. **Remplacez votre mélodie par le pluck du morceau**, `"[0 ~ 1 ~ 2 ~ 4 ~]
 >    <[0 ~ 1 ~ 2 ~ 4 ~] [0 ~ 5 ~ 0 ~ 4 ~]>"`. Changez un seul numéro de la
->    variante, puis revenez à `0 ~ 5 ~ 0 ~ 4 ~`. C'est ce pluck que la 3.6
+>    variante, puis revenez à `0 ~ 5 ~ 0 ~ 4 ~`. C'est ce pluck que la <a href={withBase("/cours/harmonie-de-base/assembler-les-couches")}>3.6</a>
 >    assemblera.
 
 <details>

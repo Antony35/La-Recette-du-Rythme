@@ -7,6 +7,7 @@ durationMinutes: 20
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Une rythmique avec ses sons" src="/videos/une-nouvelle-rythmique.mp4" />
 
@@ -31,7 +32,7 @@ façon d'entendre ce que les sons apportent.
 ## Kick et snare : rien ne change
 
 Les noms `bd` et `sd` sont ceux du pack : les motifs s'écrivent comme en
-séquence 2. Le morceau s'écrit en **blocs nommés**, comme en 4.6 : un bloc
+séquence 2. Le morceau s'écrit en **blocs nommés**, comme en <a href={withBase("/cours/sound-design/sculpter-sa-musique")}>4.6</a> : un bloc
 par instrument.
 
 <StrudelRepl

@@ -11,6 +11,7 @@ durationMinutes: 15
 import tr909 from "@/assets/Roland_TR-909.jpg";
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Changer de drum kit" src="/videos/changer-de-drum-kit.mp4" />
 
@@ -107,7 +108,7 @@ de gauche : `RolandTR909`, pas `Roland TR-909`.
 
 <StrudelRepl client:visible code={'s("bd hh*2 sd hh*2")'} label="Votre motif, kit par kit" />
 
-> Remplacez le code du bloc par **votre** motif de la partie 2.2.
+> Remplacez le code du bloc par **votre** motif de la partie <a href={withBase("/cours/rythme/mini-notation")}>2.2</a>.
 >
 > 1. Jouez-le sans `.bank()` et écoutez-le une fois. C'est votre référence.
 > 2. Ajoutez `.bank("RolandTR808")`, réévaluez, laissez tourner deux ou trois

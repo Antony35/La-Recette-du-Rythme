@@ -633,6 +633,16 @@ public du REPL. La 1.5 utilise `c4` après `c d e f g a b` : l’octave implicit
 est 3 ; son clavier reçoit aussi `octave={3}`.
 Les grilles du cours sont dessinées par `components/PatternStrip.astro`.
 
+**La frise d'arrangement** (`components/ArrangementStrip.astro`, 7.3) montre
+un `arrange()` en mesures × pistes. Les plages « 5–12 » sont calculées par
+`barSpans()` (`lib/arrangement.ts`, testé) : on ne les écrit jamais à la main.
+Les repères (`marks`) et les pistes jouées viennent d'un `queryArc` sur le
+motif réel, pas d'une lecture du code. Vérifié le 2026-12-19 :
+**`arrange()` fait repartir chaque section de son cycle 0**. Un `lastOf(8)`
+dans une montée de huit mesures commençant en 5 tombe donc en 12, et pas en 8
+ou en 16. Une piste qui ne joue qu'un coup (la voix) n'est pas listée dans la
+section : seul son repère apparaît.
+
 **`#test-canvas { display: none }`**, toujours. Le canvas n'existe pas
 seulement quand on l'appelle : `<strudel-editor>` exécute `getDrawContext()`
 dès son installation, donc il est créé sur toute page où un bloc a été chargé.
@@ -879,9 +889,15 @@ déclare **uniquement ce que le projet appelle vraiment**. En ajouter un usage
 ## Écarts connus (état au 2026-11-18)
 
 - **Séquences 1 à 7 rédigées** (1.1 à 1.5, 2.1 à 2.5, 3.1 à 3.6, 4.1 à
-  4.6, 5.1 à 5.6, 6.1 à 6.6, 7.1 à 7.6), chaque partie avec son quiz.
+  4.6, 5.1 à 5.6, 6.1 à 6.6, 7.1 à 7.5), chaque partie avec son quiz.
   La S8 a un titre, un objectif, un niveau, une durée et un équipement.
   Dans les vidéos de la S4, la voix annonce le geste, puis le curseur bouge en silence.
+- **La S7 n'a que cinq sous-séances**, contre six dans la scénarisation :
+  « Raccourcis clavier » (ancienne 7.2) est supprimée (décision d'Antony,
+  2026-12-19). Elle ne faisait que rappeler Ctrl + Entrée (1.3) et le `_`
+  devant un nom (4.6, repris en 5.6). Seul **Ctrl + .** était nouveau : il
+  est présenté en 1.3, à côté du bouton Stop, et rappelé en 7.5 pour
+  arrêter la prise sur le temps.
 - **La S4 enseigne `slider()`**, sur décision d'Antony (2026-11-18), alors que
   la scénarisation le réservait à la 7.1 (« Les sliders »). La 7.1 réutilise
   cette fonction pour caler l’ouverture d’un filtre sur un début de mesure.
@@ -1065,6 +1081,13 @@ Et les règles de rédaction qui vont avec : une idée par paragraphe, trois lig
 au plus ; le gras sur le **mot** à retenir, jamais sur une phrase entière ; le
 « pourquoi » avant le « comment » ; aucune promesse de ce qui n'est pas sur la
 page.
+
+**Un renvoi à une autre partie est un lien** (retour de Théo, 2026-12-19) :
+« les chevrons de la 3.3 » s'écrit
+`la <a href={withBase("/cours/harmonie-de-base/synthes-natifs")}>3.3</a>`,
+avec une ancre `#…` si le renvoi vise une section précise. Fait dans tout le
+cours le 2026-12-19. Contrôle, qui doit revenir vide (hors code) :
+`grep -nE '(en|la|partie) [1-8]\.[1-6]\b' src/content/parts/*.mdx | grep -v '</a>'`.
 
 **Pas de « mesuré dans le site » dans les pages** (retour d'Antony,
 2026-11-20) : l'apprenant n'a aucun moyen de refaire la mesure. On mesure pour

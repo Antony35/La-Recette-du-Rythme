@@ -8,6 +8,7 @@ durationMinutes: 15
 import PatternStrip from "@/components/PatternStrip.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Reprendre la rythmique" src="/videos/reprendre-la-rythmique.mp4" />
 
@@ -111,7 +112,7 @@ stack(
 En réactivant le clap, il doit tomber **avec** la grosse caisse, sur les temps
 2 et 4. Le charleston, lui, ne doit jamais tomber avec elle : s'il s'encadre
 en même temps qu'un `bd`, vérifiez l'ordre des `~`. C'est l'erreur corrigée
-en 2.5.
+en <a href={withBase("/cours/rythme/aides-visuelles")}>2.5</a>.
 
 Avec `setcpm(120 / 4)`, on retrouve la vitesse par défaut de Strudel : le
 motif est le même, il tourne un peu moins vite.

@@ -11,7 +11,7 @@ import { withBase } from "@/lib/url";
 
 <Video title="Enregistrer une méthode dans Strudel" src="/videos/importer-sa-fonction.mp4" />
 
-Réutilisez la fonction de la 6.2 dans un REPL Strudel. Vous allez
+Réutilisez la fonction de la <a href={withBase("/cours/fonctions-avancees/une-fonction-utilitaire")}>6.2</a> dans un REPL Strudel. Vous allez
 l’enregistrer pour pouvoir l’appeler dans une chaîne de méthodes, comme
 `.fit()` ou `.gain()`.
 
@@ -38,6 +38,24 @@ register('boucleCalee', reglerBoucle)
 Strudel passe le motif à la fonction en **dernier** argument. Dans
 `.boucleCalee(2)`, vous écrivez uniquement `2`. Le motif vient de ce
 qui se trouve à gauche du point.
+
+Comment Strudel le sait-il ? Il ne le devine pas : `register()` fabrique
+une méthode qui ajoute toujours le motif à la même place, **après** vos
+arguments.
+
+```js
+Pattern.prototype.boucleCalee = function (...args) {
+  return reglerBoucle(...args, this)   // this = le motif, à gauche du point
+}
+```
+
+Votre ligne `bass:` revient donc exactement à
+`reglerBoucle(2, s("bassloop"))`. C'est la convention de toutes les
+méthodes natives : `.gain(0.8)` appelle `gain(0.8, motif)`.
+
+Autre point : les chaînes ordinaires, comme le nom passé à `register()`
+ou les chemins des samples, s'écrivent entre **guillemets simples**, car
+Strudel lirait les guillemets doubles comme de la mini-notation.
 
 <StrudelRepl
 	client:visible

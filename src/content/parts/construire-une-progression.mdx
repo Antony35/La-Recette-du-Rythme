@@ -1,11 +1,12 @@
 ---
 title: "Construire une progression — ordonner quatre sections"
 sequence: "live-coding-en-temps-reel"
-order: 4
+order: 3
 durationMinutes: 25
 ---
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
+import ArrangementStrip from "@/components/ArrangementStrip.astro";
 import VideoPlaceholder from "@/components/VideoPlaceholder.astro";
 
 <VideoPlaceholder title="Construire une progression" duration="3 min" />
@@ -29,9 +30,20 @@ Lancez cet exemple et comptez avec la grosse caisse. Elle joue seule
 pendant deux mesures. La caisse claire entre en **mesure 3** et
 l’intro revient en **mesure 5**.
 
+<ArrangementStrip
+	tracks={["grosse caisse", "caisse claire"]}
+	sections={[
+		{ label: "Intro", bars: 2, tracks: ["grosse caisse"], color: "mint" },
+		{ label: "Avec caisse", bars: 2, tracks: ["grosse caisse", "caisse claire"], color: "sky" },
+	]}
+>
+	Chaque section commence juste après la précédente : 1 + 2 = mesure 3.
+	Après la mesure 4, tout recommence.
+</ArrangementStrip>
+
 <StrudelRepl
 	client:visible
-	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nconst kick = s(\"bd*4\").gain(0.9)\nconst caisseClaire = s(\"~ sd ~ sd\").gain(0.75)\n\nmorceau: arrange(\n  [2, kick],\n  [2, stack(kick, caisseClaire)]\n)"}
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nconst kick = s(\"bd*4\").gain(0.9)\nconst caisseClaire = s(\"~ sd ~ sd\").gain(0.75)\n\nmorceau: arrange(\n  [2, kick],                        // mesures 1 et 2\n  [2, stack(kick, caisseClaire)]   // mesures 3 et 4\n)"}
 	label="Deux mesures de kick, deux mesures avec la caisse claire"
 />
 
@@ -51,8 +63,26 @@ pour repérer la durée de chaque section et les pistes qu’elle contient.
 |---|---|---|
 | Intro | 1 à 4 | Grosse caisse seule. |
 | Montée | 5 à 8 | Basse filtrée et caisse claire. Break à la mesure 8. |
-| Drop | 9 à 12 | Basse plus ouverte, charlestons et voix. |
+| Drop | 9 à 12 | Basse plus ouverte, charlestons et voix. Break à la mesure 12. |
 | Sortie | 13 à 16 | Retour à la grosse caisse seule. |
+
+<ArrangementStrip
+	tracks={["grosse caisse", "basse", "caisse claire", "charlestons", "voix"]}
+	sections={[
+		{ label: "Intro", bars: 4, tracks: ["grosse caisse"], color: "mint" },
+		{ label: "Montée", bars: 4, tracks: ["grosse caisse", "basse", "caisse claire"], color: "sky" },
+		{ label: "Drop", bars: 4, tracks: ["grosse caisse", "basse", "caisse claire", "charlestons"], color: "peach" },
+		{ label: "Sortie", bars: 4, tracks: ["grosse caisse"], color: "mint" },
+	]}
+	marks={[
+		{ track: "caisse claire", bar: 8, label: "break" },
+		{ track: "caisse claire", bar: 12, label: "break" },
+		{ track: "voix", bar: 12, label: "cri de la voix" },
+	]}
+>
+	Pour trouver le départ d’une section, ajoutez 1 à la somme des durées
+	d’avant : le drop commence en 1 + 4 + 4 = mesure 9.
+</ArrangementStrip>
 
 Le kick continue de creuser la basse pendant la montée et le drop.
 La voix est programmée en fin de phrase. Elle s’entend vers la fin du drop.
@@ -60,7 +90,7 @@ La voix est programmée en fin de phrase. Elle s’entend vers la fin du drop.
 
 <StrudelRepl
 	client:visible
-	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nconst pulse = s(\"bd*4\").gain(0.9)\nconst kick = pulse.duckorbit(2).duckattack(0.34).duckdepth(0.62)\nconst basse = s(\"bassloop\").slow(2).fit().lpf(1400).orbit(2).gain(0.8)\nconst caisseClaire = s(\"~ sd ~ sd\").lastOf(4, x => x.fast(2)).gain(0.75)\nconst charlestons = s(\"hhpercs\").slow(4).fit().gain(0.7)\nconst voix = s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4).early(0.03).room(0.15).gain(0.7)\n\nmorceau: arrange(\n  [4, pulse],\n  [4, stack(basse.lpf(950), kick, caisseClaire)],\n  [4, stack(basse, kick, caisseClaire, charlestons, voix)],\n  [4, pulse]\n)\n"}
+	code={"samples({\n  bd: 'drums/bd.wav',\n  sd: 'drums/sd.wav',\n  bassloop: 'loops/bass_loop.wav',\n  hhpercs: 'loops/hh_percs_loop.wav',\n  shout: 'vocals/shout.wav'\n}, 'https://raw.githubusercontent.com/Antony35/La-Recette-du-Rythme/main/public/samples/s5/')\n\nsetcpm(128 / 4)\n\nconst pulse = s(\"bd*4\").gain(0.9)\nconst kick = pulse.duckorbit(2).duckattack(0.34).duckdepth(0.62)\nconst basse = s(\"bassloop\").slow(2).fit().lpf(1400).orbit(2).gain(0.8)\nconst caisseClaire = s(\"~ sd ~ sd\").lastOf(4, x => x.fast(2)).gain(0.75)\nconst charlestons = s(\"hhpercs\").slow(4).fit().gain(0.7)\nconst voix = s(\"~ ~ ~ [~ ~ ~ [~ shout]]\").slow(4).early(0.03).room(0.15).gain(0.7)\n\nmorceau: arrange(\n  [4, pulse],                                                // intro : mesures 1 à 4\n  [4, stack(basse.lpf(950), kick, caisseClaire)],            // montée : 5 à 8\n  [4, stack(basse, kick, caisseClaire, charlestons, voix)],  // drop : 9 à 12\n  [4, pulse]                                                 // sortie : 13 à 16\n)\n"}
 	label="Seize mesures, de l’intro à la sortie"
 />
 
@@ -86,5 +116,22 @@ const caisseClaireMontee = s("~ sd ~ sd").lastOf(8, x => x.fast(2)).gain(0.75)
 Utilisez `caisseClaireMontee` à la place de `caisseClaire` dans le
 `stack()` de la montée. Son break tombe à la mesure 12. Gardez
 `caisseClaire` dans le drop pour y conserver le break toutes les quatre mesures.
+
+<ArrangementStrip
+	tracks={["grosse caisse", "basse", "caisse claire", "charlestons", "voix"]}
+	sections={[
+		{ label: "Intro", bars: 4, tracks: ["grosse caisse"], color: "mint" },
+		{ label: "Montée", bars: 8, tracks: ["grosse caisse", "basse", "caisse claire"], color: "sky" },
+		{ label: "Drop", bars: 4, tracks: ["grosse caisse", "basse", "caisse claire", "charlestons"], color: "peach" },
+		{ label: "Sortie", bars: 4, tracks: ["grosse caisse"], color: "mint" },
+	]}
+	marks={[
+		{ track: "caisse claire", bar: 12, label: "break" },
+		{ track: "caisse claire", bar: 16, label: "break" },
+		{ track: "voix", bar: 16, label: "cri de la voix" },
+	]}
+>
+	Le drop commence en 1 + 4 + 8 = mesure 13.
+</ArrangementStrip>
 
 </details>

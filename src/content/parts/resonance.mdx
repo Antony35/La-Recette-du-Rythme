@@ -7,6 +7,7 @@ durationMinutes: 20
 
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="La résonance" src="/videos/resonance.mp4" />
 
@@ -86,7 +87,7 @@ comme une bouche.
 
 ## À vous
 
-> Le bloc ci-dessous contient le pad filtré de la 4.3.
+> Le bloc ci-dessous contient le pad filtré de la <a href={withBase("/cours/sound-design/filtres-passe-bas-passe-haut")}>4.3</a>.
 >
 > 1. **Poussez la résonance jusqu'à obtenir un son marqué**, nettement
 >    nasal ou sifflant. Notez la valeur où le pad cesse d'être une nappe

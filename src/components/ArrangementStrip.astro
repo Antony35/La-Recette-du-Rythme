@@ -1,0 +1,121 @@
+---
+/**
+ * Frise d'un `arrange()` : les mesures en colonnes, les pistes en lignes.
+ * C'est la vue « arrangement » d'un logiciel de musique, pour la 7.3.
+ *
+ * Le code dit combien de cycles dure chaque section, jamais à quelle mesure
+ * elle commence : c'est ce calcul que la frise rend visible. Les plages
+ * (« 5–12 ») viennent de `barSpans()`, jamais écrites à la main, donc changer
+ * une durée suffit à décaler toutes les sections suivantes.
+ *
+ * Purement décorative, comme PatternStrip : `aria-hidden`, parce que la page
+ * écrit les mêmes repères en toutes lettres (tableau ou paragraphe).
+ *
+ * Couleurs : les sections prennent un pastel fixe passé en inline par une
+ * variable CSS (un `bg-${couleur}` assemblé n'aurait aucun style). Texte
+ * `night` sur les pastels, jamais `ink`. Les repères ponctuels (break, voix)
+ * utilisent `accent`, qui s'inverse avec le thème.
+ */
+import { barSpans, formatSpan } from "@/lib/arrangement";
+
+type Pastel = "lemon" | "mint" | "sky" | "lilac" | "peach";
+
+interface Section {
+	label: string;
+	/** Durée en cycles, le premier nombre de la paire `[durée, motif]`. */
+	bars: number;
+	/** Pistes jouées pendant la section, parmi `tracks`. */
+	tracks: string[];
+	color: Pastel;
+}
+
+interface Mark {
+	track: string;
+	/** Mesure du repère, comptée à partir de 1. */
+	bar: number;
+	label: string;
+}
+
+interface Props {
+	/** Les pistes, dans l'ordre des lignes. */
+	tracks: string[];
+	sections: Section[];
+	/** Événements ponctuels à signaler : un break, l'entrée d'une voix. */
+	marks?: Mark[];
+}
+
+const { tracks, sections, marks = [] }: Props = Astro.props;
+
+const spans = barSpans(sections.map((section) => section.bars));
+const totalBars = spans.at(-1)?.end ?? 0;
+const bars = Array.from({ length: totalBars }, (_, index) => index + 1);
+
+const sectionAt = (bar: number) =>
+	sections[spans.findIndex((span) => bar >= span.start && bar <= span.end)];
+
+const markAt = (track: string, bar: number) =>
+	marks.some((mark) => mark.track === track && mark.bar === bar);
+
+// « break : mesures 8 et 12 » — une entrée de légende par sorte de repère.
+// Une piste qui ne joue qu'un coup (la voix) n'est pas listée dans la section :
+// seul son repère apparaît, sinon la frise la ferait entendre toute la section.
+const list = new Intl.ListFormat("fr", { type: "conjunction" });
+const legend = [...new Set(marks.map((mark) => mark.label))].map((label) => {
+	const at = marks
+		.filter((mark) => mark.label === label)
+		.map((mark) => String(mark.bar));
+	return `${label} : mesure${at.length > 1 ? "s" : ""} ${list.format(at)}`;
+});
+
+// 0,8 rem au minimum par mesure : assez pour « Sortie » ou « 13–16 » sur
+// quatre mesures. En dessous, la frise défile plutôt que de tronquer.
+const columns = `grid-template-columns: 5.5rem repeat(${totalBars}, minmax(0.8rem, 1fr))`;
+---
+
+<figure class="not-prose my-6">
+	<div class="overflow-x-auto" aria-hidden="true">
+		<div class="grid gap-0.5 text-xs" style={columns}>
+			<div></div>
+			{sections.map((section, index) => (
+				<div
+					class="mb-1 overflow-hidden rounded-lg px-1 py-1 leading-tight text-night"
+					style={`grid-column: span ${section.bars}; background: var(--color-${section.color})`}
+				>
+					<span class="block truncate font-bold">{section.label}</span>
+					<span class="block truncate">{formatSpan(spans[index])}</span>
+				</div>
+			))}
+
+			{tracks.map((track) => (
+				<>
+					<div class="truncate pr-2 text-right leading-5 text-muted">{track}</div>
+					{bars.map((bar) => {
+						const section = sectionAt(bar);
+						const playing = section.tracks.includes(track);
+						return (
+							<div
+								class:list={[
+									"h-5 rounded-sm",
+									markAt(track, bar) ? "bg-accent" : !playing && "border border-rule",
+								]}
+								style={playing && !markAt(track, bar) ? `background: var(--color-${section.color})` : undefined}
+							></div>
+						);
+					})}
+				</>
+			))}
+		</div>
+	</div>
+
+	<figcaption class="mt-2 text-sm text-muted">
+		{legend.length > 0 && (
+			<span class="mb-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+				<span class="inline-flex items-center gap-1.5">
+					<span class="inline-block h-3 w-3 rounded-sm bg-accent"></span>
+					{legend.join(" · ")}
+				</span>
+			</span>
+		)}
+		<slot />
+	</figcaption>
+</figure>

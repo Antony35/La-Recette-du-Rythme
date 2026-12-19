@@ -8,6 +8,7 @@ durationMinutes: 20
 import CourseTerm from "@/components/CourseTerm.astro";
 import StrudelRepl from "@/components/StrudelRepl.vue";
 import Video from "@/components/Video.astro";
+import { withBase } from "@/lib/url";
 
 <Video title="Ajouter un pad" src="/videos/ajouter-un-pad.mp4" />
 
@@ -25,7 +26,7 @@ est leur contraire : des sons **longs**, qui tiennent d'un bout à l'autre du
 cycle.
 
 Ce contraste fait le morceau. La batterie donne le mouvement, le
-<CourseTerm term="pad" /> donne l'ambiance. Sans lui, le pluck de la 3.4
+<CourseTerm term="pad" /> donne l'ambiance. Sans lui, le pluck de la <a href={withBase("/cours/harmonie-de-base/composer-avec-les-gammes")}>3.4</a>
 flotterait dans le vide.
 
 ## Un accord : plusieurs notes en même temps
@@ -35,7 +36,7 @@ notes : `d4,f4,a4` joue ces trois notes **ensemble**. C'est un accord.
 
 <StrudelRepl client:visible code={'note("d4,f4,a4").s("sine")'} label="Un accord de ré mineur" />
 
-Cet accord est construit sur la gamme de la 3.4 : on prend une note, on saute
+Cet accord est construit sur la gamme de la <a href={withBase("/cours/harmonie-de-base/composer-avec-les-gammes")}>3.4</a> : on prend une note, on saute
 la suivante, on prend celle d'après. **Ré, (mi), fa, (sol), la** : une marche
 sur deux. En numéros, c'est encore plus lisible : `0,2,4`.
 
@@ -45,7 +46,7 @@ n("0,2,4").scale("D4:minor")   // le même accord, en numéros
 
 ## Deux accords qui alternent
 
-Un seul accord finit par lasser. Les chevrons `< >`, vus en 3.3, en font
+Un seul accord finit par lasser. Les chevrons `< >`, vus en <a href={withBase("/cours/harmonie-de-base/synthes-natifs")}>3.3</a>, en font
 alterner plusieurs : **un par cycle**. Chaque accord s'y regroupe entre
 **crochets** : `[0,2,4]` forme un seul élément, que les chevrons peuvent
 alterner avec le suivant.
@@ -87,7 +88,7 @@ sur la seconde moitié du cycle :
 
 Rien de nouveau dans l'écriture : les chevrons alternent entre deux éléments,
 et le second est découpé en deux moitiés par les crochets, comme le pluck en
-3.4. Le premier cycle tient `[0,2,4]` tout du long ; le second enchaîne
+<a href={withBase("/cours/harmonie-de-base/composer-avec-les-gammes")}>3.4</a>. Le premier cycle tient `[0,2,4]` tout du long ; le second enchaîne
 `[0 ~ 1 ~ 2 ~ 4 ~]`, puis `[0,2,5]`.
 
 ## Poser le pad sous la batterie
