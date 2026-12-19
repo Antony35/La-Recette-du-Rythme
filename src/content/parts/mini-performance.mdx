@@ -1,7 +1,7 @@
 ---
 title: "Mini-performance — jouer trois minutes en direct"
 sequence: "live-coding-en-temps-reel"
-order: 6
+order: 5
 durationMinutes: 25
 ---
 
@@ -39,9 +39,19 @@ de la boucle.
 | 2 min 00 | 65 à 80 | Retirez la voix et la caisse claire. Ramenez les charlestons vers `0.40`. |
 | 2 min 30 | 81 à 96 | Faites redescendre les charlestons jusqu’à zéro. Refermez la basse, puis arrêtez sur la frontière de la mesure 97. |
 
-Quand vous modifiez un nom de piste, appliquez le changement avec
-**Ctrl + Entrée**. Avant de le faire, gardez dans le code les valeurs
-de curseur que vous souhaitez retrouver après la réévaluation.
+Deux pistes partent en retrait, avec un tiret bas `_` devant leur nom,
+comme en <a href={withBase("/cours/sound-design/sculpter-sa-musique")}>4.6</a>.
+Pour les activer, retirez le tiret bas et appliquez le changement avec
+**Ctrl + Entrée** : la pulsation continue pendant que vous écrivez, et
+le nouveau code ne joue qu'à l'évaluation. Avant de le faire, gardez
+dans le code les valeurs de curseur que vous souhaitez retrouver après
+la réévaluation.
+
+Pour finir la prise sur la frontière de la mesure 97, arrêtez la lecture
+avec **Ctrl + .**, vu en
+<a href={withBase("/cours/prerequis-et-decouverte/le-repl")}>1.3</a> : vos
+mains restent sur le clavier, et l'arrêt tombe plus facilement sur le temps
+qu'avec un clic sur Stop.
 
 <StrudelRepl
 	client:visible
